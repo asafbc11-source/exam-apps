@@ -353,6 +353,8 @@ canvas.confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
 .trow .seg{background:rgba(255,255,255,.1)}.trow .seg button{color:var(--on-night-muted)}
 .trow .seg button[aria-pressed="true"]{background:var(--gold);color:#2a1d00}
 .trow .toggle{color:var(--on-night)}
+.tcard .btn.ghost{color:var(--on-night);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.vlist{display:grid;gap:8px;max-height:52vh;overflow-y:auto;padding:2px}
 .tnote{grid-column:1/-1;margin:0;font-size:.82rem;color:var(--on-night-muted)}
 .tnote:empty{display:none}
 .tlog{display:grid;gap:10px;min-height:120px}
@@ -1246,48 +1248,160 @@ stop: [
   const clean = (s) => String(s || "").replace(/[⁦-⁩]/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   const plain = (html) => { const d = document.createElement("div"); d.innerHTML = html; return clean(d.textContent); };
 
+  /* ---- pronunciation: what the voice reads, never what is shown ---- */
+  // niqqud for words a Hebrew voice tends to misread
+  const NIQ = {
+    "השמה": "הַשָּׂמָה", "זקיף": "זָקִיף", "הזחה": "הֲזָחָה", "מונה": "מוֹנֶה", "צובר": "צוֹבֵר", "המונה": "הַמּוֹנֶה", "הצובר": "הַצּוֹבֵר",
+    "מחרוזת": "מַחְרֹזֶת", "מחרוזות": "מַחְרוֹזוֹת", "המחרוזת": "הַמַּחְרֹזֶת", "במחרוזת": "בַּמַּחְרֹזֶת", "אינדקס": "אִינְדֶּקְס", "האינדקס": "הָאִינְדֶּקְס", "אינדקסים": "אִינְדֶּקְסִים",
+    "חיתוך": "חִיתּוּךְ", "שארית": "שְׁאֵרִית", "השארית": "הַשְּׁאֵרִית", "תנאי": "תְּנַאי", "התנאי": "הַתְּנַאי", "תנאים": "תְּנָאִים", "אתחול": "אִתְחוּל", "קידום": "קִדּוּם", "הקידום": "הַקִּדּוּם",
+    "לולאה": "לוּלָאָה", "הלולאה": "הַלּוּלָאָה", "לולאת": "לוּלָאַת", "אינסופית": "אֵינְסוֹפִית", "פעולה": "פְּעֻלָּה", "פעולות": "פְּעֻלּוֹת", "הפעולה": "הַפְּעֻלָּה", "פרמטר": "פָּרָמֶטֶר",
+    "מקסימום": "מַקְסִימוּם", "ממוצע": "מְמֻצָּע", "הממוצע": "הַמְּמֻצָּע", "מעקב": "מַעֲקָב", "הדפסה": "הַדְפָּסָה", "קלט": "קֶלֶט", "פלט": "פֶּלֶט", "הקלט": "הַקֶּלֶט", "הפלט": "הַפֶּלֶט",
+    "מסה": "מָסָה", "המסה": "הַמָּסָה", "משקל": "מִשְׁקָל", "המשקל": "הַמִּשְׁקָל", "ניוטון": "נְיוּטוֹן", "ג'אול": "ג'וּל", "פוטנציאלית": "פּוֹטֶנְצְיָאלִית", "קינטית": "קִינֶטִית",
+    "שימור": "שִׁמּוּר", "בלימה": "בְּלִימָה", "הבלימה": "הַבְּלִימָה", "תגובה": "תְּגוּבָה", "התגובה": "הַתְּגוּבָה", "חיכוך": "חִכּוּךְ", "בריבוע": "בְּרִבּוּעַ", "מכנית": "מֵכָנִית",
+    "אטום": "אָטוּם", "שקוף": "שָׁקוּף", "למחצה": "לְמֶחֱצָה", "גחלילית": "גַּחְלִילִית", "פלג": "פֶּלֶג", "ליקוי": "לִקּוּי", "בליקוי": "בְּלִקּוּי", "חמה": "חַמָּה", "מולד": "מוֹלָד", "במולד": "בְּמוֹלָד",
+    "חרמש": "חֶרְמֵשׁ", "מופעי": "מוֹפְעֵי", "אנך": "אֲנָךְ", "האנך": "הָאֲנָךְ", "מהאנך": "מֵהָאֲנָךְ", "מדומה": "מְדֻמָּה", "דמות": "דְּמוּת", "הדמות": "הַדְּמוּת", "מראה": "מַרְאָה", "המראה": "הַמַּרְאָה",
+    "החזרה": "הַחְזָרָה", "ההחזרה": "הַהַחְזָרָה", "פריסקופ": "פֶּרִיסְקוֹפּ", "תאלס": "תָּאלֶס", "מישורית": "מִישׁוֹרִית", "סימטרית": "סִימֶטְרִית",
+    "סביל": "סָבִיל", "פעיל": "פָּעִיל", "מושא": "מֻשָּׂא", "המושא": "הַמֻּשָּׂא", "פועל": "פֹּעַל", "הפועל": "הַפֹּעַל", "מתמשך": "מִתְמַשֵּׁךְ", "ג'ונאס": "ג'וֹנָס"
+  };
+  const LETTER = { a: "אֵיי", b: "בִּי", c: "סִי", d: "דִּי", e: "אִי", f: "אֶף", g: "גִ'י", h: "אֵייץ'", i: "אַיי", j: "גֵ'יי", k: "קֵיי", l: "אֶל", m: "אֶם", n: "אֶן", o: "אוֹ", p: "פִּי", q: "קְיוּ", r: "אַר", s: "אֶס", t: "טִי", u: "יוּ", v: "וִי", w: "דַּבֶּלְיוּ", x: "אֶקְס", y: "וַוי", z: "זֶד" };
+  const NUMW = ["אפס", "אחת", "שתיים", "שלוש", "ארבע", "חמש", "שש", "שבע", "שמונה", "תשע"];
+  function pron(text, lang) {
+    let s = clean(text);
+    if (lang === "en") return s.replace(/_/g, " ");
+    s = s
+      .replace(/(\d)\.(\d+)/g, (m, a, b) => a + " נקודה " + b.split("").map((d) => NUMW[+d]).join(" "))
+      .replace(/(\d),(\d{3})/g, "$1$2")
+      .replace(/קמ"ש|קמ״ש/g, "קילומטר לשעה").replace(/ק"מ|ק״מ/g, "קילומטר").replace(/ק"ג|ק״ג/g, "קילוגרם").replace(/ס"מ|ס״מ/g, "סנטימטר")
+      .replace(/מ'\/שנ'/g, "מטר לשנייה").replace(/m\/s/g, "מטר לשנייה").replace(/N\/kg/g, "ניוטון לקילוגרם")
+      .replace(/(\d)\s*°/g, "$1 מעלות").replace(/(\d)\s*J\b/g, "$1 ג'אול").replace(/(\d)\s*N\b/g, "$1 ניוטון").replace(/(\d)\s*מ'/g, "$1 מטר").replace(/(\d)\s*שנ'/g, "$1 שניות")
+      .replace(/!=/g, " שונה מ ").replace(/==/g, " שווה שווה ").replace(/<=/g, " קטן או שווה ").replace(/>=/g, " גדול או שווה ")
+      .replace(/\+=/g, " פלוס שווה ").replace(/-=/g, " מינוס שווה ").replace(/\*\*/g, " בחזקה ").replace(/\/\//g, " חילוק שלם ")
+      .replace(/²/g, " בריבוע").replace(/√/g, "שורש של ").replace(/[÷]/g, " חלקי ").replace(/[·×]/g, " כפול ").replace(/≈/g, " בערך ").replace(/→|←/g, ", ")
+      .replace(/(\d)\s*%/g, "$1 אחוז").replace(/\s%\s/g, " שארית ").replace(/\s<\s/g, " קטן מ ").replace(/\s>\s/g, " גדול מ ")
+      .replace(/(\d)\s*\/\s*(\d)/g, "$1 חלקי $2").replace(/\s=\s/g, " שווה ")
+      .replace(/(^|[\s(])-(\d)/g, "$1מינוס $2")
+      .replace(/[()[\]{}“”`]/g, " ").replace(/(?<![\u05d0-\u05ea])"|"(?![\u05d0-\u05ea])/g, " ")
+      .replace(/_/g, " ");
+    s = s.replace(/[א-ת'"]+/g, (w) => {
+      const m = w.match(/^([והבלמשכ]?)(.+)$/);
+      if (NIQ[w]) return NIQ[w];
+      if (m && m[1] && NIQ[m[2]]) return m[1] + NIQ[m[2]].replace(/^(.)/, "$1");
+      return w;
+    });
+    s = s.replace(/(^|[^A-Za-z])([a-zA-Z])(?![A-Za-z])/g, (m, pre, l) => pre + LETTER[l.toLowerCase()]);
+    return s.replace(/\s+([,.!?])/g, "$1").replace(/\s+/g, " ").trim();
+  }
+  // split into Hebrew and English stretches, so each is read in its own language
+  function segments(text, lang) {
+    if (lang === "en") return [{ text: pron(text, "en"), lang: "en" }];
+    const out = [];
+    const re = /[A-Za-z][A-Za-z0-9 ,.'?!-]*[A-Za-z0-9.?!]|[A-Za-z]/g;
+    let last = 0, m;
+    const src = clean(text);
+    while ((m = re.exec(src))) {
+      const run = m[0];
+      const words = run.trim().split(/\s+/);
+      // in the English app every English word gets the English voice; elsewhere short code words stay in the Hebrew sentence
+      const minWords = CFG.short === "English" ? 1 : 2;
+      if (words.length < minWords || run.replace(/[^A-Za-z]/g, "").length < 2) continue;
+      if (m.index > last) out.push({ text: src.slice(last, m.index), lang: "he" });
+      out.push({ text: run, lang: "en" });
+      last = m.index + run.length;
+    }
+    if (last < src.length) out.push({ text: src.slice(last), lang: "he" });
+    return out.map((g) => ({ text: pron(g.text, g.lang), lang: g.lang })).filter((g) => /[א-תA-Za-z0-9]/.test(g.text));
+  }
+
   /* ---- voice: Claude voice inside Claude, the device's voice elsewhere ---- */
+  const CLAUDE_VOICES = [["rounded", "רך וחם"], ["buttery", "רגוע ועמוק"], ["airy", "קליל ובהיר"], ["glassy", "צלול וחד"]];
   const V = {
     rate: S.trate || 1,
     muted: !!S.tmute,
+    choice: S.tvoice || "auto", // auto | claude:<voice> | dev:<voiceURI>
     claudeOk: true,
+    claudeLang: true,
     voices: [],
     load() { try { this.voices = speechSynthesis.getVoices() || []; } catch (e) { this.voices = []; } },
-    pick(lang) {
+    rank(v) { const n = v.name || ""; return (/natural|neural|wavenet|online/i.test(n) ? 4 : 0) + (/google/i.test(n) ? 2 : 0) + (v.localService === false ? 1 : 0); },
+    list(lang) {
       if (!this.voices.length) this.load();
       const pre = lang === "en" ? ["en"] : ["he", "iw"];
-      const list = this.voices.filter((v) => pre.some((p) => (v.lang || "").toLowerCase().startsWith(p)));
-      return list.find((v) => /natural|online|neural/i.test(v.name)) || list.find((v) => /google/i.test(v.name)) || list[0] || null;
+      return this.voices.filter((v) => pre.some((p) => (v.lang || "").toLowerCase().replace("_", "-").startsWith(p))).sort((a, b) => this.rank(b) - this.rank(a));
     },
-    canSpeak(lang) { return !!(cap.tts && this.claudeOk) || ("speechSynthesis" in window && !!this.pick(lang)); },
+    pick(lang) {
+      if (lang !== "en" && this.choice.startsWith("dev:")) { const v = this.list("he").find((x) => x.voiceURI === this.choice.slice(4)); if (v) return v; }
+      return this.list(lang)[0] || null;
+    },
+    useClaude() { return !!(cap.tts && this.claudeOk) && !this.choice.startsWith("dev:"); },
+    canSpeak(lang) { return this.useClaude() || ("speechSynthesis" in window && !!this.pick(lang)); },
+    label() {
+      if (this.useClaude()) { const c = this.choice.startsWith("claude:") ? CLAUDE_VOICES.find((x) => "claude:" + x[0] === this.choice) : null; return "הקול של Claude" + (c ? " (" + c[1] + ")" : ""); }
+      const v = this.pick("he"); return v ? v.name.replace(/Microsoft |Google |\(.*\)| - .*$/g, "").trim() : "";
+    },
     async speak(text, lang) {
-      text = clean(text);
-      if (this.muted || !text) return;
-      if (cap.tts && this.claudeOk) {
-        try { await cap.tts.speak(text.slice(0, 2000), { language: lang === "en" ? "en" : "he", rate: this.rate }); return; }
-        catch (e) {
-          const c = (e && e.code) || "";
-          if (/stop|interrupt|cancel/.test(c)) throw { code: "stopped" };
-          if (c === "not_granted") cap.tts = null; else if (c !== "rate_limited" && c !== "busy") this.claudeOk = false;
+      if (this.muted || !clean(text)) return;
+      const segs = segments(text, lang || "he");
+      if (!segs.length) return;
+      if (this.useClaude()) {
+        const voice = this.choice.startsWith("claude:") ? this.choice.slice(7) : undefined;
+        const lines = segs.map((g) => Object.assign({ text: g.text.slice(0, 1900) }, voice ? { voice } : {}, this.claudeLang ? { language: g.lang } : {}));
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try { await cap.tts.speak(lines, { rate: this.rate }); return; }
+          catch (e) {
+            const c = (e && e.code) || "";
+            if (/stop|interrupt|cancel/.test(c)) throw { code: "stopped" };
+            if (c === "not_granted") { cap.tts = null; break; }
+            if (c === "rate_limited" || c === "busy") break;
+            if (this.claudeLang) { this.claudeLang = false; lines.forEach((l) => delete l.language); continue; }
+            this.claudeOk = false; break;
+          }
         }
       }
       if (!("speechSynthesis" in window)) return;
-      const v = this.pick(lang);
-      if (!v) return;
-      const parts = text.match(/[^.!?\n]+[.!?]*/g) || [text];
-      for (const p of parts) {
-        await new Promise((res, rej) => {
-          const u = new SpeechSynthesisUtterance(p.trim());
-          u.voice = v; u.lang = v.lang; u.rate = this.rate;
-          u.onend = res;
-          u.onerror = (ev) => (ev.error === "interrupted" || ev.error === "canceled" ? rej({ code: "stopped" }) : res());
-          speechSynthesis.speak(u);
-        });
+      for (const g of segs) {
+        const v = this.pick(g.lang) || (g.lang === "en" ? null : null);
+        if (!v) continue;
+        const parts = g.text.match(/[^.!?\n]+[.!?]*/g) || [g.text];
+        for (const p of parts) {
+          if (!p.trim()) continue;
+          await new Promise((res, rej) => {
+            const u = new SpeechSynthesisUtterance(p.trim());
+            u.voice = v; u.lang = v.lang; u.rate = this.rate * (this.rank(v) >= 4 ? 1 : 0.95); u.pitch = 1;
+            u.onend = res;
+            u.onerror = (ev) => (ev.error === "interrupted" || ev.error === "canceled" ? rej({ code: "stopped" }) : res());
+            speechSynthesis.speak(u);
+          });
+          await sleep(110);
+        }
       }
     },
     stop() { try { cap.tts && cap.tts.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} }
   };
   try { V.load(); speechSynthesis.addEventListener("voiceschanged", () => { V.load(); capChanged(); }); } catch (e) {}
+
+  function voiceSheet(after) {
+    const he = "speechSynthesis" in window ? V.list("he") : [];
+    const opts = [];
+    if (cap.tts) {
+      opts.push(["auto", "הקול של Claude (ברירת מחדל)", "הכי טבעי"]);
+      CLAUDE_VOICES.forEach(([id, l]) => opts.push(["claude:" + id, "Claude – " + l, ""]));
+    } else opts.push(["auto", "אוטומטי", "הקול הטוב ביותר שנמצא במכשיר"]);
+    he.forEach((v) => opts.push(["dev:" + v.voiceURI, v.name.replace(/\(.*\)/, "").trim(), V.rank(v) >= 4 ? "קול טבעי" : "קול של המכשיר"]));
+    sheet(`<h2>בחירת קול</h2>
+      <p class="muted" style="margin:0">לוחצים על קול כדי לשמוע דוגמה, ובוחרים את מה שנשמע הכי טוב.${cap.tts ? "" : " הקול של Claude זמין רק כשפותחים את האפליקציה ב-Claude."}</p>
+      <div class="vlist">${opts.map(([id, name, sub]) => `<button class="pt" data-v="${esc(id)}" aria-pressed="${V.choice === id}"><span class="box">${ic("check")}</span><span><b>${esc(name)}</b>${sub ? `<br><small class="muted">${esc(sub)}</small>` : ""}</span></button>`).join("")}</div>
+      ${!he.length && !cap.tts ? `<p class="muted">לא נמצא קול בעברית במכשיר. בטלפון אנדרואיד אפשר להוסיף אותו בהגדרות: נגישות ← המרת טקסט לדיבור ← Google ← עברית.</p>` : ""}
+      <button class="btn block" id="v-done">סיום</button>`, (sh) => {
+      $$("[data-v]", sh).forEach((b) => (b.onclick = () => {
+        V.choice = b.dataset.v; S.tvoice = V.choice; save(); V.claudeOk = true;
+        $$("[data-v]", sh).forEach((x) => x.setAttribute("aria-pressed", x === b));
+        V.stop(); V.speak("שלום! אני המורה. ככה אני נשמע כשאני מסביר את החומר.", "he").catch(() => {});
+      }));
+      $("#v-done", sh).onclick = () => { V.stop(); closeSheet(); after && after(); };
+    });
+  }
+
+
 
   /* ---- lesson lines ---- */
   function normLine(l) {
@@ -1361,6 +1475,7 @@ stop: [
         <div class="trow">
           <div class="seg" role="group" aria-label="מהירות דיבור" id="t-rate">${[[0.85, "לאט"], [1, "רגיל"], [1.2, "מהר"]].map(([v, l]) => `<button data-v="${v}" aria-pressed="${V.rate === v}">${l}</button>`).join("")}</div>
           <button class="toggle" id="t-mute" aria-pressed="${!V.muted}"><span class="box">${ic("check")}</span><span>קול</span></button>
+          <button class="btn sm ghost tvoice" id="t-voice">${ic("gear")} בחירת קול</button>
         </div>
         <p class="tnote" id="t-note"></p>
       </div>
@@ -1386,7 +1501,7 @@ stop: [
       $("#t-mic").hidden = !(cap.dict || (SR && !micBroken));
       const ai = !!cap.sample, voiceOk = V.canSpeak(TLANG) || V.canSpeak("he");
       $("#t-note").textContent = (ai ? "התשובות לשאלות מגיעות מ-Claude. " : "התשובות לשאלות מגיעות מתוך החומר של האפליקציה. ") +
-        (V.muted ? "הקול כבוי, הטקסט מופיע על המסך." : voiceOk ? "" : "לא נמצא קול בעברית במכשיר הזה, אז הטקסט מופיע על המסך.");
+        (V.muted ? "הקול כבוי, הטקסט מופיע על המסך." : voiceOk ? "הקול: " + V.label() + "." : "לא נמצא קול בעברית במכשיר הזה, אז הטקסט מופיע על המסך.");
     }
     capChanged = syncUI;
     cleanup.push(() => { run++; playing = false; V.stop(); capChanged = () => {}; dictTarget = null; try { rec && rec.abort(); } catch (e) {} });
@@ -1506,6 +1621,8 @@ stop: [
         const prompt = `אתה מורה נעים, סבלני וברור לתלמיד כיתה ט' שמתכונן למבחן "${CFG.title}" (${CFG.subjectLine}). התשובה שלך תוקרא בקול, אז:
 - ענה בעברית מדוברת ופשוטה, כמו מורה שמסביר בכיתה. 2 עד 6 משפטים קצרים.
 - בלי Markdown, בלי כוכביות, בלי רשימות ובלי אימוג'י.
+- כתוב כך שיהיה נוח להקריא: סימנים כמו == או % או // כתוב במילים (שווה שווה, שארית, חילוק שלם), ומספרים עשרוניים במילים.
+- דבר בחום ובטבעיות, עם משפטים קצרים, כמו מורה אמיתי ולא כמו ספר.
 - אם צריך דוגמה, תן דוגמה קצרה אחת ותסביר אותה במילים.
 - התבסס על החומר שלמטה. אם השאלה מחוץ לחומר, ענה בקצרה וחזור לחומר של המבחן.
 ${TLANG === "en" || CFG.short === "English" ? "- זה מבחן באנגלית: הסבר בעברית, ותן את הדוגמאות באנגלית.\n" : ""}
@@ -1567,6 +1684,7 @@ ${past ? "השיחה עד עכשיו:\n" + past + "\n" : ""}
     wireSeg($("#t-rate"), (v) => { V.rate = +v; S.trate = V.rate; save(); try { cap.tts && cap.tts.setRate && cap.tts.setRate(V.rate); } catch (e) {} });
     $("#t-mute").onclick = (e) => { V.muted = !V.muted; S.tmute = V.muted; save(); e.currentTarget.setAttribute("aria-pressed", !V.muted); if (V.muted) V.stop(); syncUI(); };
     wireSeg($("#t-seg"), (v) => switchTopic(v));
+    $("#t-voice").onclick = () => { if (playing) pause(); voiceSheet(syncUI); };
     $("#t-form").onsubmit = (e) => { e.preventDefault(); ask(inp.value); };
     $("#t-mic").onclick = micStart;
     intro();
