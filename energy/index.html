@@ -375,6 +375,21 @@ canvas.confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
 .tmic.rec{background:var(--bad);color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--bad) 25%,transparent)}}
 @media (min-width:900px){.tbox{bottom:12px}}
+/* code + mixed languages */
+bdi.lt{unicode-bidi:isolate;direction:ltr}
+code.ic{direction:ltr;unicode-bidi:isolate;font:500 .92em/1.3 ui-monospace,Consolas,"Courier New",monospace;background:var(--chip);border-radius:6px;padding:1px 6px;white-space:pre-wrap;word-break:break-word}
+pre.qcode{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--night);color:#f4f5fb;border-radius:12px;padding:12px 14px;margin:10px 0;overflow-x:auto;white-space:pre;font:500 .95rem/1.55 ui-monospace,Consolas,"Courier New",monospace;tab-size:4}
+pre.qcode code{font:inherit;background:none;padding:0;color:inherit}
+.qtext{font-family:var(--display)}
+.qtext pre.qcode,.qtext code.ic{font-family:ui-monospace,Consolas,"Courier New",monospace}
+.qtext pre.qcode{font-size:1rem}
+.opt code.ic{background:transparent;padding:0}
+.flash .back code.ic{background:rgba(255,255,255,.14);color:inherit}
+.flash pre.qcode{font-size:1rem;margin:8px 0;max-width:100%;text-align:left}
+.flash .back pre.qcode{background:rgba(255,255,255,.09)}
+.model p{margin:.3em 0}
+.model{white-space:normal}
+.review .rq{font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -629,6 +644,53 @@ stop: [
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
   const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  /* ===== rich text: code blocks, inline code, and isolated English inside Hebrew ===== */
+  const HEB = /[֐-׿]/;
+  function inl(t) {
+    // wrap every stretch of non-Hebrew text that holds a Latin letter, so it reads left to right
+    let out = "", last = 0, m;
+    if (!HEB.test(t) && t.trim()) return `<bdi dir="ltr" class="lt">${esc(t)}</bdi>`; // only code / numbers
+    const re = /[^֐-׿\n]*(?:[A-Za-z=<>%]|-\d)[^֐-׿\n]*/g;
+    while ((m = re.exec(t))) {
+      if (!m[0]) { re.lastIndex++; continue; }
+      let run = m[0];
+      // a hyphen right after a Hebrew letter (ל-, ב-) belongs to the Hebrew word
+      const afterHeb = m.index > 0 && HEB.test(t[m.index - 1]);
+      let lead = run.match(/^[\s.,:;!?–—)]*/)[0];
+      if (!lead && afterHeb && run[0] === "-") lead = "-";
+      let core = run.slice(lead.length);
+      const trail = core.match(/[\s.,:;!?–—(]*$/)[0];
+      core = core.slice(0, core.length - trail.length);
+      if (!/[A-Za-z=<>%]|(^|\s)-\d/.test(core)) { out += esc(t.slice(last, m.index + run.length)); last = m.index + run.length; continue; }
+      out += esc(t.slice(last, m.index)) + esc(lead) + (core ? `<bdi dir="ltr" class="lt">${esc(core)}</bdi>` : "") + esc(trail);
+      last = m.index + run.length;
+    }
+    return out + esc(t.slice(last));
+  }
+  function rich(raw) {
+    let s = String(raw == null ? "" : raw).replace(/⁦([^⁩]*)⁩/g, "`$1`").replace(/[⁦-⁩]/g, "");
+    return s.split(/```\n?([\s\S]*?)\n?```/).map((part, i) => {
+      if (i % 2) return `<pre class="qcode" dir="ltr"><code>${esc(part)}</code></pre>`;
+      return part.split(/`([^`]*)`/).map((q, j) => (j % 2 ? `<code class="ic" dir="ltr">${esc(q)}</code>` : inl(q))).join("").replace(/^\n+|\n+$/g, "").replace(/\n/g, "<br>");
+    }).join("");
+  }
+  // a model answer: group code-looking lines into one code block, keep Hebrew lines as text
+  const CODELINE = /^\s*(#|def |for |while |if |elif |else|print|return|import|break|[A-Za-z_][\w.\[\]]*\s*(=|\+=|-=|\(|\[))/;
+  function richBlock(raw) {
+    const s = String(raw == null ? "" : raw);
+    if (s.includes("```") || !/^py/.test(CFG.key)) return rich(s); // only the Python app guesses code lines
+    const lines = s.split("\n"), out = [];
+    let buf = [];
+    const flush = () => { while (buf.length && !buf[buf.length - 1].trim()) buf.pop(); if (buf.length) { out.push(`<pre class="qcode" dir="ltr"><code>${esc(buf.join("\n"))}</code></pre>`); buf = []; } };
+    lines.forEach((l) => {
+      const isCode = (!HEB.test(l) && /[A-Za-z]/.test(l) && /[=():\[\]]|^\s{2,}/.test(l)) || CODELINE.test(l) || (/^\s{2,}\S/.test(l) && buf.length);
+      if (isCode || (!l.trim() && buf.length)) buf.push(l); else { flush(); if (l.trim()) out.push(`<p>${rich(l)}</p>`); }
+    });
+    flush();
+    return out.join("");
+  }
 
   const P = {
     home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
@@ -951,8 +1013,8 @@ stop: [
         <div class="bar" style="margin-bottom:14px"><span style="--w:${(i / deck.length) * 100}%"></span></div>
         <div class="flash" id="c-card" tabindex="0" role="button" aria-label="כרטיסייה. לחץ כדי להפוך">
           <div class="drag"><div class="inner3d">
-            <div class="face front"><span class="tag">שאלה</span><span class="q">${esc(c.q)}</span><span class="tap">${ic("flip")} הקש כדי לראות תשובה</span></div>
-            <div class="face back"><span class="tag">תשובה</span><span>${esc(c.a)}</span></div>
+            <div class="face front"><span class="tag">שאלה</span><span class="q">${rich(c.q)}</span><span class="tap">${ic("flip")} הקש כדי לראות תשובה</span></div>
+            <div class="face back"><span class="tag">תשובה</span><span>${rich(c.a)}</span></div>
           </div><span class="stamp yes">ידעתי</span><span class="stamp no">עוד לא</span></div>
         </div>
         <div class="btnrow" style="margin-top:16px"><button class="btn good" id="c-yes">${ic("check")} ידעתי</button><button class="btn bad" id="c-no">${ic("x")} עוד לא</button></div>
@@ -1006,8 +1068,8 @@ stop: [
           <div class="qhead"><div class="bar"><span style="--w:${(i / qs.length) * 100}%"></span></div>
             <span class="streak" title="רצף תשובות נכונות">${ic("flame")}<span class="num">${st}</span></span></div>
           <div class="qtopic">${esc(T[q.t].short)} · שאלה ${i + 1} מתוך ${qs.length}</div>
-          <h2 class="qtext">${esc(q.q)}</h2>
-          <div class="opts">${opts.map((x, k) => `<button class="opt" data-k="${k}"><span class="k">${"אבגד"[k]}</span><span>${esc(x.t)}</span></button>`).join("")}</div>
+          <div class="qtext">${rich(q.q)}</div>
+          <div class="opts">${opts.map((x, k) => `<button class="opt" data-k="${k}"><span class="k">${"אבגד"[k]}</span><span>${rich(x.t)}</span></button>`).join("")}</div>
           <div style="height:180px"></div></div>`;
         wireBack(root);
         $$(".opt", root).forEach((b) => (b.onclick = () => {
@@ -1018,7 +1080,7 @@ stop: [
           const fb = document.createElement("div");
           fb.className = "fbsheet " + (pick.ok ? "good" : "bad");
           fb.innerHTML = `<div class="in"><h3>${ic(pick.ok ? "check" : "x")}${pick.ok ? (st >= 3 ? `נכון! רצף של ${st}` : "נכון!") : "לא נכון"}</h3>
-            ${pick.ok ? "" : `<p><b>התשובה הנכונה:</b> ${esc(q.o[0])}</p>`}<p>${esc(q.e)}</p>
+            ${pick.ok ? "" : `<p><b>התשובה הנכונה:</b> ${rich(q.o[0])}</p>`}<p>${rich(q.e)}</p>
             <button class="btn ${pick.ok ? "good" : "bad"} block" id="q-next">${i + 1 < qs.length ? "המשך" : "לתוצאות"}</button></div>`;
           document.body.appendChild(fb);
           $("#q-next").onclick = () => { i++; draw(); window.scrollTo(0, 0); };
@@ -1038,7 +1100,7 @@ stop: [
             <p class="muted">${pct >= 90 ? "מצוין. החומר הזה אצלך." : pct >= 70 ? "טוב מאוד. עבור על הטעויות למטה." : "כדאי לחזור לסיכום של הנושאים שבהם טעית."}</p>
             <div class="btnrow">${wrong.length ? `<button class="btn gold" id="q-retry">תרגל את ${wrong.length} הטעויות</button>` : ""}<button class="btn ghost" id="q-new">חידון חדש</button></div>
           </div>
-          ${wrong.length ? `<div class="card"><b>מה לחזור עליו</b><ul class="review" style="margin-top:10px">${wrong.map((q) => `<li><b>${esc(q.q)}</b><div class="ans">${ic("check")}<span>${esc(q.o[0])}</span></div><small class="muted">${esc(q.e)}</small></li>`).join("")}</ul></div>` : ""}</div>`;
+          ${wrong.length ? `<div class="card"><b>מה לחזור עליו</b><ul class="review" style="margin-top:10px">${wrong.map((q) => `<li><div class="rq">${rich(q.q)}</div><div class="ans">${ic("check")}<span>${rich(q.o[0])}</span></div><small class="muted">${rich(q.e)}</small></li>`).join("")}</ul></div>` : ""}</div>`;
         wireBack(root);
         if (wrong.length) $("#q-retry").onclick = () => run(shuffle(wrong), "חזרה על טעויות");
         $("#q-new").onclick = setup;
@@ -1060,8 +1122,8 @@ stop: [
       root.innerHTML = topbar("משחק התאמה", PARENT.match, `<button class="iconbtn" id="m-re" aria-label="התחל מחדש">${ic("flip")}</button>`) + `<div class="inner stack">
         <div class="seg" id="m-seg" role="group" aria-label="בחירת משחק">${DATA.match.map((m) => `<button data-v="${m.id}" aria-pressed="${m.id === set.id}">${esc(m.name)}</button>`).join("")}</div>
         <div class="deckmeta"><span>לחץ על פריט, ואז על ההתאמה שלו</span><span>טעויות: <b class="num" id="m-miss">0</b></span></div>
-        <div class="match"><div class="col">${L.map((p) => `<button class="tile a" data-s="a" data-k="${p.k}">${esc(p.a)}</button>`).join("")}</div>
-        <div class="col">${R.map((p) => `<button class="tile" data-s="b" data-k="${p.k}">${esc(p.b)}</button>`).join("")}</div></div>
+        <div class="match"><div class="col">${L.map((p) => `<button class="tile a" data-s="a" data-k="${p.k}">${rich(p.a)}</button>`).join("")}</div>
+        <div class="col">${R.map((p) => `<button class="tile" data-s="b" data-k="${p.k}">${rich(p.b)}</button>`).join("")}</div></div>
         <div id="m-done"></div></div>`;
       wireBack(root);
       wireSeg($("#m-seg"), (v) => { set = DATA.match.find((m) => m.id === v); start(); });
@@ -1091,16 +1153,16 @@ stop: [
     const ch = o.exam ? [] : S.checks[q.id] || [];
     const done = ch.filter(Boolean).length >= Math.ceil(q.p.length * 0.6);
     return `<details class="card oq${done ? " done" : ""}" data-id="${q.id}" ${o.open ? "open" : ""}>
-      <summary><span class="n">${o.exam ? i : done ? ic("check") : i}</span><b>${esc(q.q)}</b>${o.exam ? "" : ic("chev", "chev")}</summary>
+      <summary><span class="n">${o.exam ? i : done ? ic("check") : i}</span><b>${rich(q.q)}</b>${o.exam ? "" : ic("chev", "chev")}</summary>
       <div class="body">
         <label class="sr" for="ta-${o.exam ? "x" : ""}${q.id}">התשובה שלך</label>
         <textarea id="ta-${o.exam ? "x" : ""}${q.id}" placeholder="כתוב כאן תשובה כמו במבחן. אחר כך השווה לתשובה לדוגמה.">${o.exam ? "" : esc(S.drafts[q.id] || "")}</textarea>
         ${o.exam ? "" : `<button class="btn ghost reveal">הצג מה צריך להופיע</button>`}
         <div class="answer" ${o.exam ? "hidden" : "hidden"}>
           <p class="muted" style="margin:0 0 8px">סמן כל נקודה שכתבת:</p>
-          <ul class="points">${q.p.map((p, k) => `<li><button class="pt" data-k="${k}" aria-pressed="${!!ch[k]}"><span class="box">${ic("check")}</span><span>${esc(p)}</span></button></li>`).join("")}</ul>
+          <ul class="points">${q.p.map((p, k) => `<li><button class="pt" data-k="${k}" aria-pressed="${!!ch[k]}"><span class="box">${ic("check")}</span><span>${rich(p)}</span></button></li>`).join("")}</ul>
           <p class="muted pscore" style="margin:8px 0">כיסית <b class="num">${ch.filter(Boolean).length}</b> מתוך ${q.p.length}</p>
-          <div class="model"><h4>תשובה לדוגמה</h4>${esc(q.m)}</div>
+          <div class="model"><h4>תשובה לדוגמה</h4>${richBlock(q.m)}</div>
         </div>
       </div></details>`;
   }
@@ -1155,7 +1217,7 @@ stop: [
     root.innerHTML = topbar("מבחן דמה", "exam") + `<div class="inner stack">
       <div class="examhead"><span>${CFG.subjectLine}</span>${timed ? `<span class="clock" id="e-clock">${ic("clock")}<span class="num">45:00</span></span>` : ""}</div>
       <div class="card"><h2 style="font-size:1.1rem;margin-bottom:12px">חלק א׳ · אמריקאיות (5 נק׳ לשאלה)</h2>
-        <div class="stack">${mc.map((x, i) => `<div class="emc" data-i="${i}"><div class="q">${i + 1}. ${esc(x.q.q)}</div>${x.opts.map((o, k) => `<label class="radio"><input type="radio" name="e${i}" value="${k}"><span>${esc(o.t)}</span></label>`).join("")}<div class="efb" hidden></div></div>`).join("")}</div></div>
+        <div class="stack">${mc.map((x, i) => `<div class="emc" data-i="${i}"><div class="q"><span class="qn">${i + 1}.</span> ${rich(x.q.q)}</div>${x.opts.map((o, k) => `<label class="radio"><input type="radio" name="e${i}" value="${k}"><span>${rich(o.t)}</span></label>`).join("")}<div class="efb" hidden></div></div>`).join("")}</div></div>
       <h2 style="font-size:1.1rem;margin:8px 2px 0">חלק ב׳ · פתוחות (כ-13 נק׳ לשאלה)</h2>
       <div id="e-open" class="stack">${oq.map((q, i) => openItem(q, i + 1, { exam: true, open: true })).join("")}</div>
       <button class="btn gold block" id="e-submit">הגש מבחן</button>
@@ -1179,7 +1241,7 @@ stop: [
         if (ok) right++;
         $$(`input[name=e${i}]`).forEach((r) => { r.disabled = true; const l = r.parentElement; if (x.opts[+r.value].ok) l.classList.add("right"); else if (+r.value === k) l.classList.add("wrong"); });
         const fb = $(`.emc[data-i="${i}"] .efb`); fb.hidden = false;
-        fb.innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "נכון" : k < 0 ? "לא ענית" : "לא נכון"}</b> · ${esc(x.q.e)}`;
+        fb.innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "נכון" : k < 0 ? "לא ענית" : "לא נכון"}</b> · ${rich(x.q.e)}`;
       });
       $$("#e-open .answer").forEach((a) => (a.hidden = false));
       $$("#e-open textarea").forEach((t) => (t.readOnly = true));
@@ -1509,7 +1571,7 @@ stop: [
     function bubble(who, text, extra = "") {
       const b = document.createElement("div");
       b.className = "tb " + who;
-      const p = document.createElement("p"); p.textContent = text; b.appendChild(p);
+      const p = document.createElement("p"); p.innerHTML = rich(text); b.appendChild(p);
       if (extra) b.insertAdjacentHTML("beforeend", extra);
       log.appendChild(b);
       b.scrollIntoView({ block: "nearest", behavior: reduce() ? "auto" : "smooth" });
@@ -1567,7 +1629,7 @@ stop: [
 התשובה הנכונה: ${clean(l.a)}
 התלמיד ענה: ${studentAns}
 תן משוב מדובר קצר בעברית (עד 3 משפטים, בלי רשימות ובלי סימני Markdown): אמור אם זה נכון, חלקית או לא נכון, ואז הסבר בקצרה את התשובה הנכונה.`, { modelTier: "quick", cache: false, onText: ({ text }) => { tb.firstChild.textContent = text; } });
-            fb = clean(r.text); tb.firstChild.textContent = fb;
+            fb = clean(r.text); tb.firstChild.innerHTML = rich(fb);
           } catch (e) { if (e && e.code === "not_granted") cap.sample = null; tb.remove(); }
         }
         if (!fb) {
@@ -1636,13 +1698,13 @@ ${past ? "השיחה עד עכשיו:\n" + past + "\n" : ""}
         try {
           const r = await cap.sample(prompt, { modelTier: "default", cache: false, onText: ({ text }) => { tb.firstChild.textContent = text; tb.scrollIntoView({ block: "nearest" }); } });
           ans = clean(r.text).replace(/[*#_`]/g, "");
-          tb.firstChild.textContent = ans;
+          tb.firstChild.innerHTML = rich(ans);
         } catch (e) { if (e && e.code === "not_granted") { cap.sample = null; syncUI(); } }
       }
       if (!ans) {
         const found = offlineAnswer(q, topic);
         ans = found ? "לפי החומר שלנו: " + found.join(" ") : "לא מצאתי את זה בחומר של המבחן. נסה לשאול במילים אחרות, או להשתמש במילה מהנושא, למשל: " + DATA.cards.filter((c) => c.t === topic).slice(0, 2).map((c) => clean(c.q)).join(", ") + ".";
-        tb.firstChild.textContent = ans;
+        tb.firstChild.innerHTML = rich(ans);
       }
       hist.push({ r: "s", t: q }, { r: "t", t: ans });
       busy = false;

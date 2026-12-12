@@ -375,6 +375,21 @@ canvas.confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
 .tmic.rec{background:var(--bad);color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--bad) 25%,transparent)}}
 @media (min-width:900px){.tbox{bottom:12px}}
+/* code + mixed languages */
+bdi.lt{unicode-bidi:isolate;direction:ltr}
+code.ic{direction:ltr;unicode-bidi:isolate;font:500 .92em/1.3 ui-monospace,Consolas,"Courier New",monospace;background:var(--chip);border-radius:6px;padding:1px 6px;white-space:pre-wrap;word-break:break-word}
+pre.qcode{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--night);color:#f4f5fb;border-radius:12px;padding:12px 14px;margin:10px 0;overflow-x:auto;white-space:pre;font:500 .95rem/1.55 ui-monospace,Consolas,"Courier New",monospace;tab-size:4}
+pre.qcode code{font:inherit;background:none;padding:0;color:inherit}
+.qtext{font-family:var(--display)}
+.qtext pre.qcode,.qtext code.ic{font-family:ui-monospace,Consolas,"Courier New",monospace}
+.qtext pre.qcode{font-size:1rem}
+.opt code.ic{background:transparent;padding:0}
+.flash .back code.ic{background:rgba(255,255,255,.14);color:inherit}
+.flash pre.qcode{font-size:1rem;margin:8px 0;max-width:100%;text-align:left}
+.flash .back pre.qcode{background:rgba(255,255,255,.09)}
+.model p{margin:.3em 0}
+.model{white-space:normal}
+.review .rq{font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -394,7 +409,8 @@ canvas.confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
 <nav class="tabbar" aria-label="ניווט ראשי"><div class="row" id="tabs"></div></nav>
 <script>
 // ===== בוחן מדעי המחשב – פייתון (ט'2, 13/12) — מתוך מצגות ודפי העבודה ב-Classroom "פייתון ב' + AI" =====
-const L = (s) => "⁦" + s + "⁩"; // קוד משמאל לימין בתוך משפט בעברית
+const L = (s) => "`" + s + "`"; // קוד בתוך משפט
+const C = (s) => "\n```\n" + s + "\n```\n"; // בלוק קוד בכמה שורות
 const CFG = {
   key: "py-quiz-t2-2026-12",
   exam: [2026, 12, 13, 13],
@@ -547,54 +563,54 @@ while num < 100 or num > 999:
 <p class="key">אסור לחלק ב-0: לפני ממוצע בודקים שנקלט לפחות מספר אחד.</p>`}
 ],
 mcq: [
-{t:"while",q:"מה הבעיה בקוד "+L("n = 0; while n > -1: n = n + 1")+"?",o:["התנאי תמיד מתקיים – לולאה אינסופית","הלולאה לא תרוץ בכלל","שגיאת תחביר","היא תרוץ פעם אחת"],e:"n רק גדל, ולכן תמיד יהיה גדול מ-1-. זו מלכודת #3: תנאי שתמיד מתקיים. תיקון: while n < 10."},
+{t:"while",q:"מה הבעיה בקוד הזה?"+C("n = 0\nwhile n > -1:\n    n = n + 1"),o:["התנאי תמיד מתקיים – לולאה אינסופית","הלולאה לא תרוץ בכלל","שגיאת תחביר","היא תרוץ פעם אחת"],e:"n רק גדל, ולכן תמיד יהיה גדול ממינוס 1. זו מלכודת #3: תנאי שתמיד מתקיים. תיקון: while n < 10."},
 {t:"while",q:"מה ארבע הבדיקות ללולאה בטוחה (מתוך \"מלכודת הלולאה האינסופית\")?",o:["אתחול לפני, תנאי שיכול להפוך ל-False, עדכון בתוך הלולאה, עדכון בכיוון הנכון","import, def, return, print","קלט, פלט, הדפסה, סיום","for, while, if, else"],e:"שלוש המלכודות: שכחו לעדכן, עדכנו בכיוון ההפוך, ותנאי שתמיד מתקיים."},
 {t:"while",q:"בלולאה עם זקיף מהמשתמש ("+L("while ans != -1")+"), איפה חייב להופיע הקלט?",o:["לפני הלולאה וגם בתוך הלולאה","רק לפני הלולאה","רק אחרי הלולאה","בכלל לא צריך קלט"],e:"בלי קלט בתוך הלולאה ans לא משתנה, והלולאה תיתקע."},
 {t:"cond",q:"מה יודפס? "+L("print('Python' == 'python')"),o:["False","True","Python","שגיאה"],e:"השוואת מחרוזות רגישה לאותיות גדולות וקטנות."},
 {t:"cond",q:"מה יודפס? "+L("print(10 < 10)"),o:["False","True","10","שגיאה"],e:"10 לא קטן מ-10. (10 <= 10 היה True.)"},
 {t:"for",q:"מחשבים ממוצע של 3 ציונים. איזו שורה נכונה?",o:[L("avg = (g1 + g2 + g3) / 3"),L("avg = g1 + g2 + g3 / 3"),L("avg = (g1 + g2 + g3) // 3 + 1"),L("avg = g1 + g2 + g3 * 3")],e:"בלי סוגריים רק g3 מחולק ב-3 (חילוק קודם לחיבור)."},
 {t:"func",q:"מה ההבדל בין return ל-print בתוך פעולה?",o:["return מחזיר ערך למי שקרא ויוצא מהפעולה, print רק מציג על המסך","אין הבדל","print מחזיר ערך ו-return מציג","return מדפיס פעמיים"],e:"return מעביר את התוצאה החוצה מהפעולה."},
-{t:"func",q:"הגדרנו def hello(): print('hi') ולא כתבנו שום דבר אחרי זה. מה יודפס?",o:["כלום – לא קראו לפעולה","hi","שגיאה","hello"],e:"פעולה רצה רק כשקוראים לה: hello()."},
+{t:"func",q:"זה כל הקוד בקובץ. מה יודפס?"+C("def hello():\n    print('hi')"),o:["כלום – לא קראו לפעולה","hi","שגיאה","hello"],e:"פעולה רצה רק כשקוראים לה. היה צריך לכתוב בסוף "+L("hello()")+"."},
 {t:"func",q:"מה טווח המספרים של "+L("random.randint(10, 20)")+"?",o:["10 עד 20, כולל 20","10 עד 19","11 עד 20","0 עד 20"],e:"randint כולל את שני הקצוות. randrange לא כולל את הסוף."},
-{t:"func",q:"למה בודקים if count > 0 לפני הדפסת total / count?",o:["כדי לא לחלק ב-0","כדי שהלולאה תיעצר","כי count תמיד שלילי","כדי להמיר למספר שלם"],e:"אם לא נקלט אף מספר, count = 0 וחלוקה בו היא שגיאה."},
+{t:"func",q:"למה בודקים את התנאי הזה לפני ההדפסה?"+C("if count > 0:\n    print(total / count)"),o:["כדי לא לחלק ב-0","כדי שהלולאה תיעצר","כי count תמיד שלילי","כדי להמיר למספר שלם"],e:"אם לא נקלט אף מספר, count = 0 וחלוקה בו היא שגיאה."},
 {t:"func",q:"מה עושה "+L("print(i, end=\" \")")+"?",o:["מדפיס את i ונשאר באותה שורה עם רווח","מדפיס את i פעמיים","מוחק את i","מסיים את התוכנית"],e:"end קובע מה יבוא אחרי ההדפסה במקום ירידת שורה."},
 {t:"func",q:"בתבנית מקסימום, מה בודקים בכל סיבוב?",o:["אם המספר החדש גדול מהמקסימום עד עכשיו","אם המספר זוגי","אם המספר שווה ל-0","אם הלולאה הסתיימה"],e:"אם כן – מעדכנים את המקסימום (ואת המיקום שלו)."},
-{t:"func",q:"num = 10; while num < 100 or num > 999: num = int(input()). מתי הלולאה נעצרת?",o:["כשמקלידים מספר תלת-ספרתי","כשמקלידים 0","אחרי 10 סיבובים","אף פעם"],e:"התנאי מתקיים כל עוד המספר לא תלת-ספרתי."},
+{t:"func",q:"מתי הלולאה נעצרת?"+C("num = 10\nwhile num < 100 or num > 999:\n    num = int(input())"),o:["כשמקלידים מספר תלת-ספרתי","כשמקלידים 0","אחרי 10 סיבובים","אף פעם"],e:"התנאי מתקיים כל עוד המספר לא תלת-ספרתי."},
 {t:"str2",q:"מה מחזיר "+L("\"Hello\".islower()")+"?",o:["False","True","hello","שגיאה"],e:"יש אות גדולה H, ולכן לא כל האותיות קטנות."},
 {t:"str2",q:"מה מחזיר "+L("\"banana\".find(\"a\", 2)")+"?",o:["3","1","2","-1"],e:"מחפשים החל ממיקום 2: התו a הראשון משם הוא במיקום 3."},
-{t:"cond",q:"מה ההבדל בין = ל-== בפייתון?",o:["= זו השמה, == זו בדיקת שוויון","אין הבדל","== זו השמה, = זו בדיקת שוויון","= משמש רק למחרוזות"],e:"= שם ערך במשתנה. == משווה ומחזיר True או False."},
-{t:"cond",q:"מה יודפס? "+L("x = 7; if x % 2 == 0: print('even') else: print('odd')"),o:["odd","even","7","שגיאה"],e:"7 % 2 = 1, ולכן התנאי שקר ומודפס odd."},
-{t:"cond",q:"grade = 85. מה יודפס? "+L("if grade >= 90: print('A') elif grade >= 80: print('B') else: print('C')"),o:["B","A","C","B ואחריו C"],e:"85 לא גדול-שווה 90, אבל גדול-שווה 80. אחרי שענף אחד מתקיים, השאר כבר לא נבדקים."},
+{t:"cond",q:"מה ההבדל בין "+L("=")+" ל-"+L("==")+" בפייתון?",o:["= זו השמה, == זו בדיקת שוויון","אין הבדל","== זו השמה, = זו בדיקת שוויון","= משמש רק למחרוזות"],e:"= שם ערך במשתנה. == משווה ומחזיר True או False."},
+{t:"cond",q:"מה יודפס?"+C("x = 7\nif x % 2 == 0:\n    print('even')\nelse:\n    print('odd')"),o:["odd","even","7","שגיאה"],e:"7 % 2 = 1, ולכן התנאי שקר ומודפס odd."},
+{t:"cond",q:"מה יודפס?"+C("grade = 85\nif grade >= 90:\n    print('A')\nelif grade >= 80:\n    print('B')\nelse:\n    print('C')"),o:["B","A","C","B ואחריו C"],e:"85 לא גדול-שווה 90, אבל גדול-שווה 80. אחרי שענף אחד מתקיים, השאר כבר לא נבדקים."},
 {t:"cond",q:"איזה תנאי בודק אם x בין 5 ל-10 (לא כולל)?",o:[L("x > 5 and x < 10"),L("x > 5 or x < 10"),L("x >= 5 and x <= 10"),L("not x > 5")],e:"and – שני התנאים צריכים להתקיים. or היה נכון כמעט לכל מספר."},
 {t:"cond",q:"מה הערך של "+L("17 // 5")+" ושל "+L("17 % 5")+"?",o:["3 ו-2","3.4 ו-2","2 ו-3","3 ו-3.4"],e:"// חילוק שלם (3), % שארית (17 = 3·5 + 2)."},
 {t:"cond",q:"איך בודקים אם n זוגי?",o:[L("n % 2 == 0"),L("n / 2 == 0"),L("n // 2 == 1"),L("n % 2 = 0")],e:"שארית 0 בחלוקה ל-2 = זוגי. באפשרות האחרונה יש = בודד – שגיאה."},
-{t:"while",q:"מה יהיה ערך i בסוף? "+L("i = 1; while i < 10: i = i * 2"),o:["16","8","10","שגיאה – לולאה אינסופית"],e:"1→2→4→8→16. כש-i=16 התנאי שקר והלולאה נעצרת."},
-{t:"while",q:"כמה פעמים תרוץ הלולאה? "+L("x = 10; while x > 0: x -= 3"),o:["4","3","10","אינסוף"],e:"10, 7, 4, 1 – ארבעה סיבובים. אחרי הרביעי x = -2."},
-{t:"while",q:"מה חסר בקוד כדי שלא תהיה לולאה אינסופית? "+L("i = 0; while i < 5: print(i)"),o:["קידום של i בתוך הלולאה (i += 1)","אתחול של i","נקודתיים אחרי print","else אחרי הלולאה"],e:"בלי i += 1 התנאי תמיד אמת והלולאה לא נגמרת."},
-{t:"while",q:"מה יודפס? "+L("n = 1234; s = 0; while n > 0: s += n % 10; n //= 10")+" ואז print(s)",o:["10","1234","4","24"],e:"הלולאה מחברת את הספרות: 4+3+2+1 = 10."},
+{t:"while",q:"מה יהיה הערך של "+L("i")+" בסוף?"+C("i = 1\nwhile i < 10:\n    i = i * 2"),o:["16","8","10","שגיאה – לולאה אינסופית"],e:"1→2→4→8→16. כש-i=16 התנאי שקר והלולאה נעצרת."},
+{t:"while",q:"כמה פעמים תרוץ הלולאה?"+C("x = 10\nwhile x > 0:\n    x -= 3"),o:["4","3","10","אינסוף"],e:"10, 7, 4, 1 – ארבעה סיבובים. אחרי הרביעי x = -2."},
+{t:"while",q:"מה חסר בקוד כדי שלא תהיה לולאה אינסופית?"+C("i = 0\nwhile i < 5:\n    print(i)"),o:["קידום של i בתוך הלולאה (i += 1)","אתחול של i","נקודתיים אחרי print","else אחרי הלולאה"],e:"בלי i += 1 התנאי תמיד אמת והלולאה לא נגמרת."},
+{t:"while",q:"מה יודפס?"+C("n = 1234\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)"),o:["10","1234","4","24"],e:"הלולאה מחברת את הספרות: 4+3+2+1 = 10."},
 {t:"while",q:"מונה שסופר חרוזים אדומים מאותחל בתוך הלולאה. מה יקרה?",o:["המונה יתאפס בכל סיבוב והתוצאה תהיה שגויה","התוצאה תהיה נכונה","תהיה שגיאת תחביר","הלולאה לא תרוץ בכלל"],e:"אתחול מונה וצובר תמיד לפני הלולאה."},
 {t:"while",q:"מתי עדיף להשתמש ב-while ולא ב-for?",o:["כשלא יודעים מראש כמה סיבובים יהיו","כשרוצים לעבור על כל תו במחרוזת","כשרוצים לחזור בדיוק 10 פעמים","אף פעם, תמיד for"],e:"while מתאימה לעצירה לפי תנאי, למשל עד שמוקלד 0."},
 {t:"for",q:"אילו ערכים מייצר "+L("range(2, 7)")+"?",o:["2, 3, 4, 5, 6","2, 3, 4, 5, 6, 7","3, 4, 5, 6, 7","0, 1, 2, 3, 4, 5, 6"],e:"מתחיל ב-2 ועוצר לפני 7."},
 {t:"for",q:"אילו ערכים מייצר "+L("range(1, 10, 3)")+"?",o:["1, 4, 7","1, 3, 6, 9","1, 4, 7, 10","3, 6, 9"],e:"מתחיל ב-1 וקופץ ב-3. 10 לא נכלל."},
-{t:"for",q:"מה יודפס? "+L("for i in range(3): print(i * 2)"),o:["0 2 4","2 4 6","0 1 2","0 2 4 6"],e:"i = 0, 1, 2 ולכן 0, 2, 4."},
+{t:"for",q:"מה יודפס?"+C("for i in range(3):\n    print(i * 2)"),o:["0 2 4","2 4 6","0 1 2","0 2 4 6"],e:"i = 0, 1, 2 ולכן 0, 2, 4."},
 {t:"for",q:"מה הסכום של כל המספרים ב-"+L("range(1, 5)")+"?",o:["10","15","5","4"],e:"1+2+3+4 = 10. 5 לא נכלל."},
 {t:"for",q:"איזה range ייתן 10, 8, 6, 4, 2?",o:[L("range(10, 0, -2)"),L("range(10, 2, -2)"),L("range(2, 10, 2)"),L("range(10, 0, 2)")],e:"צעד שלילי סופר אחורה. עוצר לפני 0, ולכן 2 הוא האחרון."},
 {t:"for",q:"כמה פעמים תרוץ "+L("for i in range(3, 12, 3)")+"?",o:["3","4","9","12"],e:"3, 6, 9 – שלוש פעמים (12 לא נכלל)."},
-{t:"str1",q:"st = \"ABCDE\". מה הערך של "+L("st[1:4]")+"?",o:["BCD","BCDE","ABCD","CDE"],e:"מאינדקס 1 (B) עד 4, ו-4 לא נכלל."},
-{t:"str1",q:"st = \"ABCDE\". מה הערך של "+L("st[-1]")+"?",o:["E","A","D","שגיאה"],e:"אינדקס -1 הוא התו האחרון."},
-{t:"str1",q:"st = \"ABCDE\". מה הערך של "+L("st[::-1]")+"?",o:["EDCBA","ABCDE","E","ACE"],e:"צעד -1 הופך את המחרוזת."},
-{t:"str1",q:"text = \"I like to play drums\". מה הערך של "+L("text[2:6]")+"?",o:["like","like ","I li","ike"],e:"אינדקסים 2–5: l, i, k, e."},
-{t:"str1",q:"number = \"572483291\". מה הערך של "+L("number[2:5]")+"?",o:["248","7248","2483","724"],e:"אינדקסים 2, 3, 4: 2, 4, 8."},
+{t:"str1",q:L("st = \"ABCDE\"")+". מה הערך של "+L("st[1:4]")+"?",o:["BCD","BCDE","ABCD","CDE"],e:"מאינדקס 1 (B) עד 4, ו-4 לא נכלל."},
+{t:"str1",q:L("st = \"ABCDE\"")+". מה הערך של "+L("st[-1]")+"?",o:["E","A","D","שגיאה"],e:"אינדקס -1 הוא התו האחרון."},
+{t:"str1",q:L("st = \"ABCDE\"")+". מה הערך של "+L("st[::-1]")+"?",o:["EDCBA","ABCDE","E","ACE"],e:"צעד -1 הופך את המחרוזת."},
+{t:"str1",q:L("text = \"I like to play drums\"")+". מה הערך של "+L("text[2:6]")+"?",o:["like","like ","I li","ike"],e:"אינדקסים 2–5: l, i, k, e."},
+{t:"str1",q:L("number = \"572483291\"")+". מה הערך של "+L("number[2:5]")+"?",o:["248","7248","2483","724"],e:"אינדקסים 2, 3, 4: 2, 4, 8."},
 {t:"str1",q:"מה התוצאה של "+L("\"5\" + \"3\"")+"?",o:["\"53\"","8","\"8\"","שגיאה"],e:"חיבור מחרוזות זה שרשור. בשביל 8 צריך int()."},
 {t:"str1",q:"מה התוצאה של "+L("\"ab\" * 3")+"?",o:["\"ababab\"","\"ab3\"","\"aaabbb\"","שגיאה"],e:"* שכפול מחרוזת 3 פעמים."},
-{t:"str1",q:"s = \"hello\". מה יקרה ב-"+L("s[0] = \"H\"")+"?",o:["שגיאה – אי אפשר לשנות מחרוזת","s יהיה Hello","s יהיה Hhello","שום דבר לא ישתנה ולא תהיה שגיאה"],e:"מחרוזות בפייתון לא ניתנות לשינוי (immutable)."},
-{t:"str1",q:"text = \"I like to play drums\". מה "+L("len(text)")+"?",o:["20","16","19","5"],e:"16 אותיות + 4 רווחים = 20 תווים."},
+{t:"str1",q:L("s = \"hello\"")+". מה יקרה ב-"+L("s[0] = \"H\"")+"?",o:["שגיאה – אי אפשר לשנות מחרוזת","s יהיה Hello","s יהיה Hhello","שום דבר לא ישתנה ולא תהיה שגיאה"],e:"מחרוזות בפייתון לא ניתנות לשינוי (immutable)."},
+{t:"str1",q:L("text = \"I like to play drums\"")+". מה "+L("len(text)")+"?",o:["20","16","19","5"],e:"16 אותיות + 4 רווחים = 20 תווים."},
 {t:"str2",q:"מה מחזיר "+L("\"banana\".find(\"z\")")+"?",o:["-1","0","שגיאה","None"],e:"find מחזירה -1 כשהתו לא נמצא."},
 {t:"str2",q:"מה קורה ב-"+L("\"banana\".index(\"z\")")+"?",o:["שגיאה (ValueError)","-1","0","False"],e:"index, בניגוד ל-find, זורקת שגיאה כשאין."},
 {t:"str2",q:"מה מחזיר "+L("\"banana\".count(\"a\")")+"?",o:["3","2","1","6"],e:"b-a-n-a-n-a: שלוש פעמים a."},
 {t:"str2",q:"מה מחזיר "+L("\"banana\".replace(\"a\", \"o\", 2)")+"?",o:["bonona","bonono","banono","boo"],e:"הפרמטר השלישי מגביל ל-2 החלפות ראשונות."},
 {t:"str2",q:"מה מחזיר "+L("\"ab c\".isalpha()")+"?",o:["False","True","3","שגיאה"],e:"רווח הוא לא אות, ולכן False."},
-{t:"str2",q:"s = \"Hi\". אחרי "+L("s.upper()")+" (בלי השמה), מה ערך s?",o:["Hi","HI","hi","None"],e:"הפעולה מחזירה מחרוזת חדשה ולא משנה את s. צריך s = s.upper()."},
+{t:"str2",q:L("s = \"Hi\"")+". אחרי "+L("s.upper()")+" (בלי השמה), מה ערך s?",o:["Hi","HI","hi","None"],e:"הפעולה מחזירה מחרוזת חדשה ולא משנה את s. צריך s = s.upper()."},
 {t:"str2",q:"מה מחזיר "+L("\"python\".startswith(\"th\", 2)")+"?",o:["True","False","2","שגיאה"],e:"החל מאינדקס 2 המחרוזת היא \"thon\", שמתחילה ב-th."}
 ],
 open: [
@@ -604,37 +620,37 @@ open: [
 {t:"while",q:"כתוב תוכנית שקולטת מספרים עד שנקלט 0, ומדפיסה כמה מהם היו זוגיים (num_even) ומה סכום כל המספרים.",p:["אתחול מונה וצובר לפני הלולאה","קליטה לפני הלולאה ובסוף כל סיבוב (או while True + break)","תנאי עצירה – 0","num_even += 1 רק כשהמספר זוגי","הדפסה אחרי הלולאה"],m:"num_even = 0\ntotal = 0\nn = int(input())\nwhile n != 0:\n    total += n\n    if n % 2 == 0:\n        num_even += 1\n    n = int(input())\nprint(num_even, total)"},
 {t:"while",q:"כתוב תוכנית שקולטת מספר שלם חיובי ובודקת אם הוא ראשוני.",p:["מספר ראשוני מתחלק רק ב-1 ובעצמו","בדיקת מחלקים מ-2 עד n-1","שימוש ב-% לבדיקת חלוקה","משתנה דגל (is_prime) או עצירה כשנמצא מחלק","טיפול במספר 1 (לא ראשוני)"],m:"n = int(input())\nis_prime = n > 1\nd = 2\nwhile d < n and is_prime:\n    if n % d == 0:\n        is_prime = False\n    d += 1\nprint(is_prime)"},
 {t:"for",q:"כתוב תוכנית שמדפיסה את כל המספרים בין 1 ל-100 שמתחלקים ב-7, ובסוף את מספרם.",p:["for עם range(1, 101)","בדיקה i % 7 == 0","מונה שמאותחל לפני הלולאה","הדפסה בסוף"],m:"count = 0\nfor i in range(1, 101):\n    if i % 7 == 0:\n        print(i)\n        count += 1\nprint(\"count:\", count)\n(דרך קצרה: for i in range(7, 101, 7))"},
-{t:"str1",q:"st = \"ABCDE\". כתוב מה מדפיס כל ביטוי: st[0], st[-2], st[1:3], st[:2], st[3:], st[::2], st[::-1], len(st).",p:["A","D","BC","AB","DE","ACE","EDCBA","5"],m:"st[0] = A\nst[-2] = D\nst[1:3] = BC\nst[:2] = AB\nst[3:] = DE\nst[::2] = ACE\nst[::-1] = EDCBA\nlen(st) = 5"},
+{t:"str1",q:"נתון "+L("st = \"ABCDE\"")+". כתוב מה מדפיס כל ביטוי:"+C("st[0]\nst[-2]\nst[1:3]\nst[:2]\nst[3:]\nst[::2]\nst[::-1]\nlen(st)"),p:["A","D","BC","AB","DE","ACE","EDCBA","5"],m:"st[0] = A\nst[-2] = D\nst[1:3] = BC\nst[:2] = AB\nst[3:] = DE\nst[::2] = ACE\nst[::-1] = EDCBA\nlen(st) = 5"},
 {t:"str2",q:"כתוב תוכנית שקולטת מילה ומדפיסה: כמה פעמים מופיעה בה האות a, את המילה באותיות גדולות, והאם היא מתחילה ונגמרת באותה אות.",p:["count(\"a\")","upper()","השוואה word[0] == word[-1]","הדפסת התוצאות"],m:"word = input()\nprint(word.count(\"a\"))\nprint(word.upper())\nif word[0] == word[-1]:\n    print(\"same letter\")\nelse:\n    print(\"different\")"},
 {t:"str2",q:"מה ההבדל בין find ל-index? תן דוגמה.",p:["שתיהן מחזירות את האינדקס של ההופעה הראשונה","find מחזירה -1 כשאין","index זורקת שגיאה כשאין","דוגמה נכונה"],m:"שתי הפעולות מחזירות את המיקום (האינדקס) של ההופעה הראשונה. ההבדל הוא כשהתו לא קיים: find מחזירה -1, ו-index גורמת לשגיאה (ValueError).\nדוגמה: \"cat\".find(\"z\") מחזירה -1, ו-\"cat\".index(\"z\") – שגיאה."}
 ],
 cards: [
 ["while","3 מלכודות לולאה אינסופית","שכחו לעדכן · עדכון בכיוון ההפוך · תנאי שתמיד מתקיים"],
-["cond","'Z' == 'z'","False – אותיות גדולות וקטנות שונות"],
+["cond",L("'Z' == 'z'"),"False – אותיות גדולות וקטנות שונות"],
 ["func","return לעומת print","return מחזיר ערך ויוצא מהפעולה; print רק מציג"],
-["func","randint(10,20) לעומת randrange(10,20)","randint כולל 20, randrange בלי 20"],
-["func","תבנית מקסימום","max = 0 לפני; בכל סיבוב: if x > max: max = x"],
-["func","ממוצע בטוח","if count > 0: total / count, אחרת הודעה"],
-["cond","מה עושה %?","מחזיר שארית חלוקה. 17 % 5 = 2"],
-["cond","מה עושה //?","חילוק שלם (בלי שארית). 17 // 5 = 3"],
+["func",L("randint(10, 20)")+" לעומת "+L("randrange(10, 20)"),"randint כולל את 20. אבל randrange בלי 20"],
+["func","תבנית מקסימום",C("max_v = 0\nfor ...:\n    if x > max_v:\n        max_v = x")],
+["func","ממוצע בטוח",C("if count > 0:\n    print(total / count)\nelse:\n    print(\"No numbers\")")],
+["cond","מה עושה %?","מחזיר שארית חלוקה. "+L("17 % 5")+" שווה 2"],
+["cond","מה עושה //?","חילוק שלם (בלי שארית). "+L("17 // 5")+" שווה 3"],
 ["cond","מתי משתמשים ב-elif?","כשיש יותר משתי אפשרויות. נבדק רק אם ה-if שלפניו לא התקיים."],
 ["cond","and לעומת or","and – שניהם חייבים להתקיים. or – מספיק אחד."],
 ["while","שלושת החלקים של לולאת while","אתחול לפני, תנאי בראש, קידום בתוך הלולאה"],
 ["while","מה זו לולאה אינסופית?","לולאה שהתנאי שלה תמיד אמת, בדרך כלל כי שכחו לקדם את המשתנה"],
-["while","איך מפרקים מספר לספרות?","n % 10 נותן את הספרה האחרונה, n // 10 מוריד אותה. חוזרים כל עוד n > 0"],
-["while","מונה לעומת צובר","מונה סופר כמה (count += 1). צובר מסכם ערכים (total += x)"],
-["for","range(5)","0, 1, 2, 3, 4"],
-["for","range(start, stop, step)","מ-start, עוצר לפני stop, בקפיצות step"],
-["for","איך עוברים על כל תו במחרוזת?","for ch in s:"],
-["str1","st[-1]","התו האחרון במחרוזת"],
-["str1","st[1:4]","התווים באינדקסים 1, 2, 3 (4 לא נכלל)"],
-["str1","st[::-1]","המחרוזת הפוכה"],
-["str1","האינדקס האחרון במחרוזת","len(st) - 1"],
-["str1","int(\"5\") + int(\"3\") לעומת \"5\" + \"3\"","8 לעומת \"53\""],
+["while","איך מפרקים מספר לספרות?","הספרה האחרונה: "+L("n % 10")+". מורידים אותה: "+L("n // 10")+". חוזרים כל עוד "+L("n > 0")],
+["while","מונה לעומת צובר","מונה סופר כמה: "+L("count += 1")+". צובר מסכם ערכים: "+L("total += x")],
+["for",L("range(5)"),"0, 1, 2, 3, 4"],
+["for",L("range(start, stop, step)"),"מ-start, עוצר לפני stop, בקפיצות step"],
+["for","איך עוברים על כל תו במחרוזת?",C("for ch in s:\n    print(ch)")],
+["str1",L("st[-1]"),"התו האחרון במחרוזת"],
+["str1",L("st[1:4]"),"התווים באינדקסים 1, 2, 3 (4 לא נכלל)"],
+["str1",L("st[::-1]"),"המחרוזת הפוכה"],
+["str1","האינדקס האחרון במחרוזת",L("len(st) - 1")],
+["str1",L("int(\"5\") + int(\"3\")")+" לעומת "+L("\"5\" + \"3\""),L("8")+" לעומת "+L("\"53\"")],
 ["str2","find כשהתו לא קיים","מחזירה -1"],
 ["str2","index כשהתו לא קיים","שגיאה (ValueError)"],
-["str2","replace(old, new, count)","מחליפה רק את count ההופעות הראשונות"],
-["str2","isdigit() / isalpha()","האם כל התווים ספרות / אותיות"]
+["str2",L("replace(old, new, count)"),"מחליפה רק את count ההופעות הראשונות"],
+["str2",L("isdigit()")+" / "+L("isalpha()"),"האם כל התווים ספרות / אותיות"]
 ],
 match: [
 {id:"ranges",name:"range ← ערכים",pairs:[["range(4)","0, 1, 2, 3"],["range(1, 4)","1, 2, 3"],["range(0, 10, 3)","0, 3, 6, 9"],["range(5, 0, -1)","5, 4, 3, 2, 1"],["range(2, 9, 2)","2, 4, 6, 8"]]},
@@ -764,6 +780,53 @@ func: [
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
   const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  /* ===== rich text: code blocks, inline code, and isolated English inside Hebrew ===== */
+  const HEB = /[֐-׿]/;
+  function inl(t) {
+    // wrap every stretch of non-Hebrew text that holds a Latin letter, so it reads left to right
+    let out = "", last = 0, m;
+    if (!HEB.test(t) && t.trim()) return `<bdi dir="ltr" class="lt">${esc(t)}</bdi>`; // only code / numbers
+    const re = /[^֐-׿\n]*(?:[A-Za-z=<>%]|-\d)[^֐-׿\n]*/g;
+    while ((m = re.exec(t))) {
+      if (!m[0]) { re.lastIndex++; continue; }
+      let run = m[0];
+      // a hyphen right after a Hebrew letter (ל-, ב-) belongs to the Hebrew word
+      const afterHeb = m.index > 0 && HEB.test(t[m.index - 1]);
+      let lead = run.match(/^[\s.,:;!?–—)]*/)[0];
+      if (!lead && afterHeb && run[0] === "-") lead = "-";
+      let core = run.slice(lead.length);
+      const trail = core.match(/[\s.,:;!?–—(]*$/)[0];
+      core = core.slice(0, core.length - trail.length);
+      if (!/[A-Za-z=<>%]|(^|\s)-\d/.test(core)) { out += esc(t.slice(last, m.index + run.length)); last = m.index + run.length; continue; }
+      out += esc(t.slice(last, m.index)) + esc(lead) + (core ? `<bdi dir="ltr" class="lt">${esc(core)}</bdi>` : "") + esc(trail);
+      last = m.index + run.length;
+    }
+    return out + esc(t.slice(last));
+  }
+  function rich(raw) {
+    let s = String(raw == null ? "" : raw).replace(/⁦([^⁩]*)⁩/g, "`$1`").replace(/[⁦-⁩]/g, "");
+    return s.split(/```\n?([\s\S]*?)\n?```/).map((part, i) => {
+      if (i % 2) return `<pre class="qcode" dir="ltr"><code>${esc(part)}</code></pre>`;
+      return part.split(/`([^`]*)`/).map((q, j) => (j % 2 ? `<code class="ic" dir="ltr">${esc(q)}</code>` : inl(q))).join("").replace(/^\n+|\n+$/g, "").replace(/\n/g, "<br>");
+    }).join("");
+  }
+  // a model answer: group code-looking lines into one code block, keep Hebrew lines as text
+  const CODELINE = /^\s*(#|def |for |while |if |elif |else|print|return|import|break|[A-Za-z_][\w.\[\]]*\s*(=|\+=|-=|\(|\[))/;
+  function richBlock(raw) {
+    const s = String(raw == null ? "" : raw);
+    if (s.includes("```") || !/^py/.test(CFG.key)) return rich(s); // only the Python app guesses code lines
+    const lines = s.split("\n"), out = [];
+    let buf = [];
+    const flush = () => { while (buf.length && !buf[buf.length - 1].trim()) buf.pop(); if (buf.length) { out.push(`<pre class="qcode" dir="ltr"><code>${esc(buf.join("\n"))}</code></pre>`); buf = []; } };
+    lines.forEach((l) => {
+      const isCode = (!HEB.test(l) && /[A-Za-z]/.test(l) && /[=():\[\]]|^\s{2,}/.test(l)) || CODELINE.test(l) || (/^\s{2,}\S/.test(l) && buf.length);
+      if (isCode || (!l.trim() && buf.length)) buf.push(l); else { flush(); if (l.trim()) out.push(`<p>${rich(l)}</p>`); }
+    });
+    flush();
+    return out.join("");
+  }
 
   const P = {
     home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
@@ -1086,8 +1149,8 @@ func: [
         <div class="bar" style="margin-bottom:14px"><span style="--w:${(i / deck.length) * 100}%"></span></div>
         <div class="flash" id="c-card" tabindex="0" role="button" aria-label="כרטיסייה. לחץ כדי להפוך">
           <div class="drag"><div class="inner3d">
-            <div class="face front"><span class="tag">שאלה</span><span class="q">${esc(c.q)}</span><span class="tap">${ic("flip")} הקש כדי לראות תשובה</span></div>
-            <div class="face back"><span class="tag">תשובה</span><span>${esc(c.a)}</span></div>
+            <div class="face front"><span class="tag">שאלה</span><span class="q">${rich(c.q)}</span><span class="tap">${ic("flip")} הקש כדי לראות תשובה</span></div>
+            <div class="face back"><span class="tag">תשובה</span><span>${rich(c.a)}</span></div>
           </div><span class="stamp yes">ידעתי</span><span class="stamp no">עוד לא</span></div>
         </div>
         <div class="btnrow" style="margin-top:16px"><button class="btn good" id="c-yes">${ic("check")} ידעתי</button><button class="btn bad" id="c-no">${ic("x")} עוד לא</button></div>
@@ -1141,8 +1204,8 @@ func: [
           <div class="qhead"><div class="bar"><span style="--w:${(i / qs.length) * 100}%"></span></div>
             <span class="streak" title="רצף תשובות נכונות">${ic("flame")}<span class="num">${st}</span></span></div>
           <div class="qtopic">${esc(T[q.t].short)} · שאלה ${i + 1} מתוך ${qs.length}</div>
-          <h2 class="qtext">${esc(q.q)}</h2>
-          <div class="opts">${opts.map((x, k) => `<button class="opt" data-k="${k}"><span class="k">${"אבגד"[k]}</span><span>${esc(x.t)}</span></button>`).join("")}</div>
+          <div class="qtext">${rich(q.q)}</div>
+          <div class="opts">${opts.map((x, k) => `<button class="opt" data-k="${k}"><span class="k">${"אבגד"[k]}</span><span>${rich(x.t)}</span></button>`).join("")}</div>
           <div style="height:180px"></div></div>`;
         wireBack(root);
         $$(".opt", root).forEach((b) => (b.onclick = () => {
@@ -1153,7 +1216,7 @@ func: [
           const fb = document.createElement("div");
           fb.className = "fbsheet " + (pick.ok ? "good" : "bad");
           fb.innerHTML = `<div class="in"><h3>${ic(pick.ok ? "check" : "x")}${pick.ok ? (st >= 3 ? `נכון! רצף של ${st}` : "נכון!") : "לא נכון"}</h3>
-            ${pick.ok ? "" : `<p><b>התשובה הנכונה:</b> ${esc(q.o[0])}</p>`}<p>${esc(q.e)}</p>
+            ${pick.ok ? "" : `<p><b>התשובה הנכונה:</b> ${rich(q.o[0])}</p>`}<p>${rich(q.e)}</p>
             <button class="btn ${pick.ok ? "good" : "bad"} block" id="q-next">${i + 1 < qs.length ? "המשך" : "לתוצאות"}</button></div>`;
           document.body.appendChild(fb);
           $("#q-next").onclick = () => { i++; draw(); window.scrollTo(0, 0); };
@@ -1173,7 +1236,7 @@ func: [
             <p class="muted">${pct >= 90 ? "מצוין. החומר הזה אצלך." : pct >= 70 ? "טוב מאוד. עבור על הטעויות למטה." : "כדאי לחזור לסיכום של הנושאים שבהם טעית."}</p>
             <div class="btnrow">${wrong.length ? `<button class="btn gold" id="q-retry">תרגל את ${wrong.length} הטעויות</button>` : ""}<button class="btn ghost" id="q-new">חידון חדש</button></div>
           </div>
-          ${wrong.length ? `<div class="card"><b>מה לחזור עליו</b><ul class="review" style="margin-top:10px">${wrong.map((q) => `<li><b>${esc(q.q)}</b><div class="ans">${ic("check")}<span>${esc(q.o[0])}</span></div><small class="muted">${esc(q.e)}</small></li>`).join("")}</ul></div>` : ""}</div>`;
+          ${wrong.length ? `<div class="card"><b>מה לחזור עליו</b><ul class="review" style="margin-top:10px">${wrong.map((q) => `<li><div class="rq">${rich(q.q)}</div><div class="ans">${ic("check")}<span>${rich(q.o[0])}</span></div><small class="muted">${rich(q.e)}</small></li>`).join("")}</ul></div>` : ""}</div>`;
         wireBack(root);
         if (wrong.length) $("#q-retry").onclick = () => run(shuffle(wrong), "חזרה על טעויות");
         $("#q-new").onclick = setup;
@@ -1195,8 +1258,8 @@ func: [
       root.innerHTML = topbar("משחק התאמה", PARENT.match, `<button class="iconbtn" id="m-re" aria-label="התחל מחדש">${ic("flip")}</button>`) + `<div class="inner stack">
         <div class="seg" id="m-seg" role="group" aria-label="בחירת משחק">${DATA.match.map((m) => `<button data-v="${m.id}" aria-pressed="${m.id === set.id}">${esc(m.name)}</button>`).join("")}</div>
         <div class="deckmeta"><span>לחץ על פריט, ואז על ההתאמה שלו</span><span>טעויות: <b class="num" id="m-miss">0</b></span></div>
-        <div class="match"><div class="col">${L.map((p) => `<button class="tile a" data-s="a" data-k="${p.k}">${esc(p.a)}</button>`).join("")}</div>
-        <div class="col">${R.map((p) => `<button class="tile" data-s="b" data-k="${p.k}">${esc(p.b)}</button>`).join("")}</div></div>
+        <div class="match"><div class="col">${L.map((p) => `<button class="tile a" data-s="a" data-k="${p.k}">${rich(p.a)}</button>`).join("")}</div>
+        <div class="col">${R.map((p) => `<button class="tile" data-s="b" data-k="${p.k}">${rich(p.b)}</button>`).join("")}</div></div>
         <div id="m-done"></div></div>`;
       wireBack(root);
       wireSeg($("#m-seg"), (v) => { set = DATA.match.find((m) => m.id === v); start(); });
@@ -1226,16 +1289,16 @@ func: [
     const ch = o.exam ? [] : S.checks[q.id] || [];
     const done = ch.filter(Boolean).length >= Math.ceil(q.p.length * 0.6);
     return `<details class="card oq${done ? " done" : ""}" data-id="${q.id}" ${o.open ? "open" : ""}>
-      <summary><span class="n">${o.exam ? i : done ? ic("check") : i}</span><b>${esc(q.q)}</b>${o.exam ? "" : ic("chev", "chev")}</summary>
+      <summary><span class="n">${o.exam ? i : done ? ic("check") : i}</span><b>${rich(q.q)}</b>${o.exam ? "" : ic("chev", "chev")}</summary>
       <div class="body">
         <label class="sr" for="ta-${o.exam ? "x" : ""}${q.id}">התשובה שלך</label>
         <textarea id="ta-${o.exam ? "x" : ""}${q.id}" placeholder="כתוב כאן תשובה כמו במבחן. אחר כך השווה לתשובה לדוגמה.">${o.exam ? "" : esc(S.drafts[q.id] || "")}</textarea>
         ${o.exam ? "" : `<button class="btn ghost reveal">הצג מה צריך להופיע</button>`}
         <div class="answer" ${o.exam ? "hidden" : "hidden"}>
           <p class="muted" style="margin:0 0 8px">סמן כל נקודה שכתבת:</p>
-          <ul class="points">${q.p.map((p, k) => `<li><button class="pt" data-k="${k}" aria-pressed="${!!ch[k]}"><span class="box">${ic("check")}</span><span>${esc(p)}</span></button></li>`).join("")}</ul>
+          <ul class="points">${q.p.map((p, k) => `<li><button class="pt" data-k="${k}" aria-pressed="${!!ch[k]}"><span class="box">${ic("check")}</span><span>${rich(p)}</span></button></li>`).join("")}</ul>
           <p class="muted pscore" style="margin:8px 0">כיסית <b class="num">${ch.filter(Boolean).length}</b> מתוך ${q.p.length}</p>
-          <div class="model"><h4>תשובה לדוגמה</h4>${esc(q.m)}</div>
+          <div class="model"><h4>תשובה לדוגמה</h4>${richBlock(q.m)}</div>
         </div>
       </div></details>`;
   }
@@ -1290,7 +1353,7 @@ func: [
     root.innerHTML = topbar("מבחן דמה", "exam") + `<div class="inner stack">
       <div class="examhead"><span>${CFG.subjectLine}</span>${timed ? `<span class="clock" id="e-clock">${ic("clock")}<span class="num">45:00</span></span>` : ""}</div>
       <div class="card"><h2 style="font-size:1.1rem;margin-bottom:12px">חלק א׳ · אמריקאיות (5 נק׳ לשאלה)</h2>
-        <div class="stack">${mc.map((x, i) => `<div class="emc" data-i="${i}"><div class="q">${i + 1}. ${esc(x.q.q)}</div>${x.opts.map((o, k) => `<label class="radio"><input type="radio" name="e${i}" value="${k}"><span>${esc(o.t)}</span></label>`).join("")}<div class="efb" hidden></div></div>`).join("")}</div></div>
+        <div class="stack">${mc.map((x, i) => `<div class="emc" data-i="${i}"><div class="q"><span class="qn">${i + 1}.</span> ${rich(x.q.q)}</div>${x.opts.map((o, k) => `<label class="radio"><input type="radio" name="e${i}" value="${k}"><span>${rich(o.t)}</span></label>`).join("")}<div class="efb" hidden></div></div>`).join("")}</div></div>
       <h2 style="font-size:1.1rem;margin:8px 2px 0">חלק ב׳ · פתוחות (כ-13 נק׳ לשאלה)</h2>
       <div id="e-open" class="stack">${oq.map((q, i) => openItem(q, i + 1, { exam: true, open: true })).join("")}</div>
       <button class="btn gold block" id="e-submit">הגש מבחן</button>
@@ -1314,7 +1377,7 @@ func: [
         if (ok) right++;
         $$(`input[name=e${i}]`).forEach((r) => { r.disabled = true; const l = r.parentElement; if (x.opts[+r.value].ok) l.classList.add("right"); else if (+r.value === k) l.classList.add("wrong"); });
         const fb = $(`.emc[data-i="${i}"] .efb`); fb.hidden = false;
-        fb.innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "נכון" : k < 0 ? "לא ענית" : "לא נכון"}</b> · ${esc(x.q.e)}`;
+        fb.innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "נכון" : k < 0 ? "לא ענית" : "לא נכון"}</b> · ${rich(x.q.e)}`;
       });
       $$("#e-open .answer").forEach((a) => (a.hidden = false));
       $$("#e-open textarea").forEach((t) => (t.readOnly = true));
@@ -1644,7 +1707,7 @@ func: [
     function bubble(who, text, extra = "") {
       const b = document.createElement("div");
       b.className = "tb " + who;
-      const p = document.createElement("p"); p.textContent = text; b.appendChild(p);
+      const p = document.createElement("p"); p.innerHTML = rich(text); b.appendChild(p);
       if (extra) b.insertAdjacentHTML("beforeend", extra);
       log.appendChild(b);
       b.scrollIntoView({ block: "nearest", behavior: reduce() ? "auto" : "smooth" });
@@ -1702,7 +1765,7 @@ func: [
 התשובה הנכונה: ${clean(l.a)}
 התלמיד ענה: ${studentAns}
 תן משוב מדובר קצר בעברית (עד 3 משפטים, בלי רשימות ובלי סימני Markdown): אמור אם זה נכון, חלקית או לא נכון, ואז הסבר בקצרה את התשובה הנכונה.`, { modelTier: "quick", cache: false, onText: ({ text }) => { tb.firstChild.textContent = text; } });
-            fb = clean(r.text); tb.firstChild.textContent = fb;
+            fb = clean(r.text); tb.firstChild.innerHTML = rich(fb);
           } catch (e) { if (e && e.code === "not_granted") cap.sample = null; tb.remove(); }
         }
         if (!fb) {
@@ -1771,13 +1834,13 @@ ${past ? "השיחה עד עכשיו:\n" + past + "\n" : ""}
         try {
           const r = await cap.sample(prompt, { modelTier: "default", cache: false, onText: ({ text }) => { tb.firstChild.textContent = text; tb.scrollIntoView({ block: "nearest" }); } });
           ans = clean(r.text).replace(/[*#_`]/g, "");
-          tb.firstChild.textContent = ans;
+          tb.firstChild.innerHTML = rich(ans);
         } catch (e) { if (e && e.code === "not_granted") { cap.sample = null; syncUI(); } }
       }
       if (!ans) {
         const found = offlineAnswer(q, topic);
         ans = found ? "לפי החומר שלנו: " + found.join(" ") : "לא מצאתי את זה בחומר של המבחן. נסה לשאול במילים אחרות, או להשתמש במילה מהנושא, למשל: " + DATA.cards.filter((c) => c.t === topic).slice(0, 2).map((c) => clean(c.q)).join(", ") + ".";
-        tb.firstChild.textContent = ans;
+        tb.firstChild.innerHTML = rich(ans);
       }
       hist.push({ r: "s", t: q }, { r: "t", t: ans });
       busy = false;
