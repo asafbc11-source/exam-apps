@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אפליקציות למבחנים</title>
+<meta name="theme-color" content="#0f2a44">
+<link rel="icon" href="python/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0e1a28);--card:light-dark(#fff,#16263a);--ink:light-dark(#14202e,#eef2f7);--mute:light-dark(#5b6675,#9fb0c4);--line:light-dark(#e2ddd2,#24364d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif}
+header{background:#0f2a44;color:#fff;padding:36px max(5vw,18px) 30px}
+h1{font:400 clamp(30px,6vw,44px)/1.1 "Suez One",Rubik,serif;margin:0 0 8px}
+header p{margin:0;color:#c9d6e4}
+main{max-width:860px;margin:0 auto;padding:24px max(4vw,14px) 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+a.app{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;color:inherit;text-decoration:none;min-height:96px}
+a.app:hover,a.app:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
+a.app img{width:64px;height:64px;border-radius:16px;flex:none}
+.t{font-weight:700;font-size:18px}.d{color:var(--mute);font-size:14px}.date{display:inline-block;background:#ffd43b;color:#14202e;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:500;margin-top:4px}
+h2{font-size:20px;margin:32px 0 10px}
+.how{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 18px}
+.how h3{font-size:16px;margin:14px 0 4px}.how ol{margin:0 0 12px;padding-inline-start:20px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header><h1>אפליקציות למבחנים</h1><p>סיכומים, תרגול, כרטיסיות ומבחן לדוגמה. כל אחת מותקנת בנפרד ועובדת גם בלי אינטרנט.</p></header>
+<main>
+<div class="grid">
+<a class="app" href="python/"><img src="python/icon-192.png" alt=""><div><div class="t">פייתון – בוחן</div><div class="d">תנאים, לולאות while ו-for, מחרוזות ופעולות</div><span class="date">13/12</span></div></a>
+<a class="app" href="english/"><img src="english/icon-192.png" alt=""><div><div class="t">English – Test 2</div><div class="d">Active &amp; passive, vocabulary, The Giver</div><span class="date">14/12</span></div></a>
+<a class="app" href="energy/"><img src="energy/icon-192.png" alt=""><div><div class="t">פיזיקה – אנרגיה</div><div class="d">מסה ומשקל, אנרגיית גובה ותנועה, שימור אנרגיה</div><span class="date">16/12</span></div></a>
+<a class="app" href="optics/"><img src="optics/icon-192.png" alt=""><div><div class="t">פיזיקה – אופטיקה</div><div class="d">אור, צללים, ירח וליקויים, החזרה ומראות</div><span class="date">24/12</span></div></a>
+</div>
+<h2>איך מתקינים בטלפון</h2>
+<div class="how">
+<h3>אנדרואיד (Chrome)</h3>
+<ol><li>לוחצים על האפליקציה שרוצים.</li><li>תפריט שלוש הנקודות ⋮ ← <b>התקנת אפליקציה</b> (או "הוספה למסך הבית").</li><li>האייקון מופיע במסך הבית ונפתח במסך מלא.</li></ol>
+<h3>אייפון (Safari)</h3>
+<ol><li>פותחים את האפליקציה ב-Safari.</li><li>כפתור השיתוף ← <b>הוספה למסך הבית</b>.</li></ol>
+<h3>טיפ</h3>
+<ol><li>מתקינים כל אחת בנפרד, מתוך הדף שלה ולא מהדף הזה.</li><li>ההתקדמות נשמרת בטלפון עצמו.</li></ol>
+</div>
+</main>
+<footer>נבנה בעזרת Claude כעזר לימודי. כדאי לבדוק כל דבר לא ברור מול המורה.</footer>
+</body>
+</html>

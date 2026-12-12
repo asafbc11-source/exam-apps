@@ -1,0 +1,1677 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English – Test 2</title>
+<meta name="claude:search" content="אפליקציית לימוד בעברית למבחן: Unseen, 5 tenses active & passive, Mindset vocabulary, The Giver ch. 3–7. סיכומי נושאים, כרטיסיות הפוכות, חידון אמריקאי עם הסברים, משחק התאמה, שאלות פתוחות עם תשובה לדוגמה ומבחן דמה עם טיימר. Study app, flashcards and practice quiz with a progress ring and bottom tab bar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#1d1b4b">
+<meta name="description" content="Unseen, 5 tenses active & passive, Mindset vocabulary, The Giver ch. 3–7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="English">
+<script>window.__PWA=true</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: app shell. Phone = top bar + scrolling screen + bottom tab bar. Desktop (>=900px) = side rail on the right + centered 760px column.
+   Concept: "the light of reason" — the night-indigo shell is lit by candle-gold as the student learns. Gold is used only for progress/light. */
+:root{
+  --night:#1d1b4b; --night-2:#2d2a6e; --gold:#ff7a59; --gold-ink:#7a2a12; --gold-soft:#ffe6de;
+  --paper:#f1f3f9; --card:#ffffff; --ink:#141a33; --muted:#5a6286; --line:#e0e4f0; --chip:#e8ebf6;
+  --ok:#11845a; --ok-soft:#ddf5ea; --bad:#c81e3a; --bad-soft:#fde6ea; --focus:#f2b134;
+  --on-night:#f4f5fb; --on-night-muted:#b9c0e0;
+  --display:"Suez One","Frank Ruhl Libre",serif;
+  --body:"Rubik","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --shadow:0 1px 2px rgba(22,32,74,.06),0 6px 20px rgba(22,32,74,.07);
+  --tabbar:68px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --night:#0a0f24; --night-2:#18214a; --gold:#f7c04f; --gold-ink:#f7c04f; --gold-soft:#3a2f12;
+  --paper:#0e1328; --card:#171e3b; --ink:#eceff9; --muted:#9ea6cb; --line:#273058; --chip:#222b52;
+  --ok:#45d39c; --ok-soft:#14372b; --bad:#ff7088; --bad-soft:#3e1a24; --on-night:#f4f5fb; --on-night-muted:#a9b1d6;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --night:#0a0f24; --night-2:#18214a; --gold:#f7c04f; --gold-ink:#f7c04f; --gold-soft:#3a2f12;
+  --paper:#0e1328; --card:#171e3b; --ink:#eceff9; --muted:#9ea6cb; --line:#273058; --chip:#222b52;
+  --ok:#45d39c; --ok-soft:#14372b; --bad:#ff7088; --bad-soft:#3e1a24; --on-night:#f4f5fb; --on-night-muted:#a9b1d6;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark }
+
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);overscroll-behavior-y:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
+.disp{font-family:var(--display);font-weight:400;letter-spacing:.005em}
+
+/* ---------- shell ---------- */
+#app{min-height:100%;display:flex}
+.rail{display:none}
+.stage{flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.screen{flex:1;padding-bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 24px)}
+.inner{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.screen.enter{animation:enter .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.screen.enter.back{animation-name:enterBack}
+@keyframes enterBack{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+/* top bars */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top,0px)}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.topbar .inner{display:flex;align-items:center;gap:8px;min-height:58px}
+.topbar h1{font-size:1.15rem;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--ink)}
+.iconbtn:hover{background:var(--chip)}
+.bigtitle{padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:6px}
+.bigtitle h1{font-family:var(--display);font-weight:400;font-size:2rem}
+.bigtitle p{margin:.2rem 0 0;color:var(--muted)}
+
+/* tab bar */
+.tabbar{position:fixed;inset:auto 0 0 0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabbar .row{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto;height:var(--tabbar)}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.78rem;font-weight:500;color:var(--muted);position:relative}
+.tab .pill{width:58px;height:30px;border-radius:15px;display:grid;place-items:center;transition:background .2s}
+.tab[aria-current="page"]{color:var(--ink);font-weight:700}
+.tab[aria-current="page"] .pill{background:var(--gold-soft);color:var(--gold-ink)}
+
+@media (min-width:900px){
+  .tabbar{display:none}
+  .rail{display:flex;flex-direction:column;gap:6px;width:236px;flex:0 0 236px;position:sticky;top:0;height:100vh;padding:24px 14px;background:var(--night);color:var(--on-night)}
+  .rail .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 22px}
+  .rail .brand b{font-family:var(--display);font-weight:400;font-size:1.35rem}
+  .rail .tab{flex-direction:row;justify-content:flex-start;gap:12px;font-size:1rem;color:var(--on-night-muted);padding:10px 12px;border-radius:14px}
+  .rail .tab .pill{width:auto;height:auto;background:none!important;color:inherit}
+  .rail .tab:hover{background:var(--night-2);color:var(--on-night)}
+  .rail .tab[aria-current="page"]{background:var(--night-2);color:var(--gold)}
+  .rail .foot{margin-top:auto;font-size:.82rem;color:var(--on-night-muted);padding:0 10px}
+  .screen{padding-bottom:48px}
+}
+
+/* ---------- components ---------- */
+.stack{display:grid;gap:14px}
+.card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px;min-width:0}
+.section-h{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 2px}
+.section-h h2{font-size:1.1rem;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;font-weight:700;font-size:1rem;background:var(--night);color:var(--on-night);transition:transform .12s,filter .15s}
+:root[data-theme="dark"] .btn:not(.ghost):not(.gold):not(.good):not(.bad){background:var(--chip)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn:not(.ghost):not(.gold):not(.good):not(.bad){background:var(--chip)} }
+.btn:active{transform:scale(.97)}
+.btn:hover{filter:brightness(1.08)}
+.btn.gold{background:var(--gold);color:#2a1d00}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.good{background:var(--ok);color:#fff} .btn.bad{background:var(--bad);color:#fff}
+.btn.block{width:100%}
+.btn.sm{min-height:40px;padding:0 16px;font-size:.92rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.btnrow>.btn{flex:1 1 140px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--chip);font-size:.85rem;font-weight:600;color:var(--ink)}
+.chip svg.i{width:16px;height:16px}
+.field{display:grid;gap:6px;font-weight:600}
+.field input,.field select,textarea{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;font-weight:400;width:100%}
+textarea{resize:vertical;line-height:1.6;min-height:120px}
+.field input:focus,.field select:focus,textarea:focus{border-color:var(--night-2);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 40%,transparent)}
+.bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.bar>span{display:block;height:100%;width:var(--w,0%);background:var(--gold);border-radius:4px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:4px;gap:4px;overflow-x:auto;scrollbar-width:none}
+.seg button{flex:1 0 auto;border:0;background:none;border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+
+/* ---------- home ---------- */
+.hero{background:radial-gradient(120% 90% at 50% 0%,var(--night-2) 0%,var(--night) 70%);color:var(--on-night);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:26px;border-radius:0 0 30px 30px}
+.hero .topline{display:flex;justify-content:space-between;align-items:center;min-height:50px}
+.hero .hello{font-size:1rem;color:var(--on-night-muted)}
+.hero .hello b{color:var(--on-night);font-weight:600}
+.hero .iconbtn{color:var(--on-night)} .hero .iconbtn:hover{background:var(--night-2)}
+.lightbox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:8px}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{stroke:rgba(255,255,255,.12)}
+.ring .glow{stroke:var(--gold);filter:url(#glow);transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ring .label{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .label b{font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1;color:var(--gold)}
+.ring .label small{display:block;font-size:.72rem;color:var(--on-night-muted);margin-top:4px}
+.lightbox h2{font-family:var(--display);font-weight:400;font-size:1.55rem;line-height:1.2}
+.lightbox p{margin:.35rem 0 0;color:var(--on-night-muted);font-size:.93rem}
+.herochips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.herochips .chip{background:rgba(255,255,255,.1);color:var(--on-night)}
+.herochips .chip.hot{background:var(--gold);color:#2a1d00}
+.continue{display:flex;gap:14px;align-items:center;text-align:right;width:100%;border:0;font:inherit;color:inherit}
+.continue .badge{width:52px;height:52px;border-radius:16px;background:var(--gold-soft);color:var(--gold-ink);display:grid;place-items:center;flex:0 0 auto;font-family:var(--display);font-size:1.4rem}
+.continue .t{flex:1;min-width:0}
+.continue .t small{color:var(--muted);display:block}
+.continue .t b{display:block;font-size:1.05rem}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:right;border:0;background:var(--card);box-shadow:var(--shadow);border-radius:var(--r-lg);padding:16px;min-height:132px;transition:transform .15s}
+.mode:active{transform:scale(.98)}
+.mode .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--chip);color:var(--night-2)}
+:root[data-theme="dark"] .mode .ico{color:var(--gold)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .mode .ico{color:var(--gold)} }
+.mode b{font-size:1.02rem}
+.mode small{color:var(--muted);font-size:.83rem;line-height:1.4}
+
+/* ---------- topics path ---------- */
+.path{position:relative;display:grid;gap:12px;padding-inline-start:0}
+.node{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;text-align:right;border:0;background:var(--card);box-shadow:var(--shadow);border-radius:var(--r-md);padding:14px;width:100%}
+.node .dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:1.25rem;background:var(--chip);color:var(--muted);position:relative}
+.node.done .dot{background:var(--gold);color:#2a1d00;box-shadow:0 0 0 5px var(--gold-soft),0 0 18px color-mix(in srgb,var(--gold) 55%,transparent)}
+.node .t b{display:block;font-weight:600;line-height:1.35}
+.node .t small{color:var(--muted)}
+.node .mini{width:64px}
+.node .flag{font-size:.72rem;font-weight:700;color:var(--bad);display:block}
+
+/* topic detail */
+.prose{line-height:1.75;font-size:1.02rem}
+.prose>:first-child{margin-top:0}
+.prose p{margin:.7em 0}
+.prose ul,.prose ol{padding-inline-start:1.25rem;margin:.5em 0}
+.prose li{margin:.3em 0}
+.prose h4{margin:1.4em 0 .4em;font-size:1.05rem;color:var(--ink);display:flex;align-items:center;gap:8px}
+.prose h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+.prose b{font-weight:700}
+.prose dl{display:grid;gap:10px;margin:.6em 0}
+.prose dt{font-weight:700;color:var(--night-2)}
+:root[data-theme="dark"] .prose dt{color:var(--gold)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .prose dt{color:var(--gold)} }
+.prose dd{margin:0;padding:10px 12px;background:var(--paper);border-radius:var(--r-sm)}
+.prose .quote{font-family:var(--display);font-size:1.4rem;line-height:1.35;text-align:center;padding:18px 16px;margin:1em 0;border-radius:var(--r-md);background:var(--night);color:var(--gold)}
+.prose .key{background:var(--gold-soft);border-radius:var(--r-md);padding:14px 16px;margin:1em 0}
+.prose .extra{background:var(--bad-soft);border-radius:var(--r-md);padding:12px 16px}
+.tablewrap{overflow-x:auto;margin:.8em 0;border-radius:var(--r-sm);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:10px 12px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--chip);font-weight:700;white-space:nowrap}
+tbody th{font-weight:700;white-space:nowrap}
+tr:last-child>*{border-bottom:0}
+.estates td,.estates th{min-width:120px}
+.learnedbar{position:sticky;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 10px);z-index:5;display:flex;gap:10px;align-items:center;background:var(--card);box-shadow:0 10px 30px rgba(22,32,74,.18);border-radius:999px;padding:6px 6px 6px 8px;margin-top:16px}
+@media (min-width:900px){.learnedbar{bottom:16px}}
+.toggle{display:flex;align-items:center;gap:10px;border:0;background:none;font-weight:600;padding:6px 10px;flex:1;text-align:right}
+.toggle .box{width:28px;height:28px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;transition:all .2s;flex:0 0 auto}
+.toggle[aria-pressed="true"] .box{background:var(--gold);border-color:var(--gold);color:#2a1d00}
+.toggle .box svg{width:18px;height:18px;opacity:0}
+.toggle[aria-pressed="true"] .box svg{opacity:1}
+
+/* ---------- flashcards ---------- */
+.deckmeta{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px;color:var(--muted);font-size:.9rem}
+.flash{position:relative;height:min(52vh,360px);perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.flash .inner3d{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flash.flipped .inner3d{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;box-shadow:var(--shadow)}
+.flash .front{background:var(--card)}
+.flash .front .q{font-family:var(--display);font-size:clamp(1.3rem,4.6vw,1.75rem);line-height:1.35}
+.flash .back{background:var(--night);color:var(--on-night);transform:rotateY(180deg);font-size:clamp(1.05rem,3.8vw,1.25rem);font-weight:500;line-height:1.55}
+.flash .tag{position:absolute;top:16px;inset-inline-start:18px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.flash .back .tag{color:var(--on-night-muted)}
+.flash .tap{position:absolute;bottom:16px;font-size:.8rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.flash .tap svg{width:16px;height:16px}
+.flash .stamp{position:absolute;top:22px;padding:6px 14px;border-radius:10px;font-weight:700;font-size:1.05rem;opacity:0;border:3px solid currentColor;transform:rotate(-8deg)}
+.flash .stamp.yes{inset-inline-start:22px;color:var(--ok)}
+.flash .stamp.no{inset-inline-end:22px;color:var(--bad);transform:rotate(8deg)}
+.flash .drag{position:absolute;inset:0;transition:transform .25s}
+.flash.dragging .drag{transition:none}
+.swipehint{text-align:center;color:var(--muted);font-size:.85rem;margin:10px 0 0}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.qhead .bar{flex:1;height:12px;border-radius:6px}
+.streak{display:flex;align-items:center;gap:4px;font-weight:700;color:var(--gold-ink);font-size:.95rem}
+.streak svg{width:20px;height:20px;color:var(--gold)}
+.qtext{font-family:var(--display);font-size:clamp(1.35rem,4.8vw,1.7rem);line-height:1.35;margin:4px 2px 18px}
+.qtopic{font-size:.85rem;color:var(--muted);font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:right;min-height:60px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);border-radius:var(--r-md);padding:12px 14px;font-weight:500;font-size:1.02rem;line-height:1.45;transition:transform .1s,border-color .15s,background .15s}
+.opt:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px}
+.opt:hover:not(:disabled){border-color:color-mix(in srgb,var(--night-2) 45%,var(--line))}
+.opt .k{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:.9rem;color:var(--muted);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)} .opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opt.wrong{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fbsheet{position:fixed;inset:auto 0 0 0;z-index:40;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-radius:24px 24px 0 0;animation:up .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 30px rgba(0,0,0,.15)}
+.fbsheet .in{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.fbsheet.good{background:var(--ok-soft)} .fbsheet.bad{background:var(--bad-soft)}
+.fbsheet h3{display:flex;align-items:center;gap:8px;font-size:1.25rem}
+.fbsheet.good h3{color:var(--ok)} .fbsheet.bad h3{color:var(--bad)}
+.fbsheet p{margin:0}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@media (min-width:900px){.fbsheet{inset-inline-start:236px}}
+
+/* results */
+.result{text-align:center;padding:28px 18px}
+.result .score{font-family:var(--display);font-size:4.4rem;line-height:1;color:var(--gold-ink)}
+.result .stars{display:flex;justify-content:center;gap:6px;margin:10px 0}
+.result .stars svg{width:34px;height:34px;color:var(--chip);fill:currentColor;stroke:none}
+.result .stars svg.on{color:var(--gold)}
+.review{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.review li{background:var(--paper);border-radius:var(--r-sm);padding:12px 14px}
+.review .ans{color:var(--ok);font-weight:600;display:flex;gap:6px;align-items:flex-start;margin-top:4px}
+.review .ans svg{width:18px;height:18px;margin-top:3px}
+
+/* ---------- match ---------- */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:grid;gap:10px;align-content:start;min-width:0}
+.tile{min-height:64px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);border-radius:var(--r-md);padding:10px;font-weight:600;font-size:.95rem;line-height:1.35;transition:all .15s}
+.tile.a{font-family:var(--display);font-weight:400;font-size:1.05rem}
+.tile.sel{border-color:var(--gold);background:var(--gold-soft)}
+.tile.ok{border-color:var(--ok);background:var(--ok-soft);opacity:.55;transform:scale(.97)}
+.tile.no{border-color:var(--bad);background:var(--bad-soft);animation:shake .35s}
+
+/* ---------- open ---------- */
+.oq summary{list-style:none;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary .n{width:34px;height:34px;border-radius:11px;background:var(--chip);display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:0 0 auto}
+.oq.done summary .n{background:var(--gold);color:#2a1d00}
+.oq summary b{flex:1;font-weight:600;line-height:1.45}
+.oq summary .chev{transition:transform .2s;color:var(--muted)}
+.oq[open] summary .chev{transform:rotate(180deg)}
+.oq .body{display:grid;gap:12px;margin-top:14px}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:right;border:1.5px solid var(--line);background:var(--card);border-radius:var(--r-sm);padding:10px 12px;font-weight:400;line-height:1.45}
+.pt .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;flex:0 0 auto}
+.pt .box svg{width:16px;height:16px;opacity:0}
+.pt[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.pt[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.pt[aria-pressed="true"] .box svg{opacity:1}
+.model{background:var(--paper);border-radius:var(--r-md);padding:14px 16px;line-height:1.7;white-space:pre-line;unicode-bidi:plaintext}
+.prose code,.prose pre{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;background:var(--paper);border-radius:6px;padding:1px 5px}
+.prose pre{display:block;text-align:left;padding:10px 12px;overflow-x:auto;white-space:pre;line-height:1.5}
+.model h4{margin:0 0 6px;font-size:.95rem}
+
+/* ---------- exam ---------- */
+.examhead{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:15;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--night);color:var(--on-night);border-radius:var(--r-md);padding:10px 16px;font-weight:600;margin-bottom:12px}
+.examhead .clock{display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:1.25rem;color:var(--gold)}
+.examhead .clock.low{color:#ff8a9c}
+.emc{display:grid;gap:8px}
+.emc .q{font-weight:700;line-height:1.5}
+.radio{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line);cursor:pointer;line-height:1.45}
+.radio input{margin-top:4px;accent-color:var(--night-2);width:18px;height:18px;flex:0 0 auto}
+.radio:has(input:checked){border-color:var(--night-2);background:var(--chip)}
+.radio.right{border-color:var(--ok);background:var(--ok-soft)} .radio.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.efb{font-size:.9rem;color:var(--muted)}
+.efb b.good{color:var(--ok)} .efb b.bad{color:var(--bad)}
+
+/* ---------- sheet / toast / onboarding ---------- */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(10,15,36,.5);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:51;background:var(--card);border-radius:26px 26px 0 0;max-height:88vh;overflow:auto;padding:10px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet .in{max-width:560px;margin:0 auto;display:grid;gap:16px}
+.sheet h2{font-size:1.3rem}
+@media (min-width:900px){.sheet{inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:26px;width:min(560px,92vw);animation:fade .2s}}
+.toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 14px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.92rem;animation:up .25s;max-width:calc(100vw - 32px)}
+.onboard{position:fixed;inset:0;z-index:70;background:radial-gradient(120% 80% at 50% 20%,var(--night-2),var(--night) 70%);color:var(--on-night);display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));overflow:auto}
+.onboard .in{max-width:420px;width:100%;display:grid;gap:18px;text-align:center}
+.onboard .logo{margin:0 auto;width:96px;height:96px}
+.onboard h1{font-family:var(--display);font-weight:400;font-size:2.4rem;color:var(--gold)}
+.onboard p{margin:0;color:var(--on-night-muted);line-height:1.6}
+.onboard input{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);color:var(--on-night);border-radius:14px;padding:14px;text-align:center;font-size:1.1rem}
+.onboard input::placeholder{color:var(--on-night-muted)}
+.onboard .skip{background:none;border:0;color:var(--on-night-muted);text-decoration:underline;font-size:.95rem;padding:8px}
+.flame-anim{transform-origin:50% 90%;animation:flicker 2.4s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.04,.97) rotate(-1.5deg)}60%{transform:scale(.97,1.03) rotate(1.2deg)}}
+canvas.confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
+.empty{text-align:center;padding:36px 16px;display:grid;gap:10px;justify-items:center}
+.empty .ico{width:64px;height:64px;border-radius:20px;background:var(--gold-soft);color:var(--gold-ink);display:grid;place-items:center}
+.list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+
+@media (max-width:340px){ .modes{grid-template-columns:1fr} .lightbox{grid-template-columns:1fr;justify-items:center;text-align:center} }
+/* teacher */
+.continue.teach{background:var(--night);color:var(--on-night)}
+.continue.teach small{color:var(--on-night-muted)}
+.continue.teach .badge{background:var(--gold);color:#2a1d00}
+.tcard{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center;background:var(--night);color:var(--on-night);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow)}
+.tav{position:relative;width:64px;height:64px;display:grid;place-items:center;border-radius:20px;background:var(--night-2)}
+.tav .bars{position:absolute;inset:auto 0 -6px 0;display:flex;justify-content:center;gap:3px;opacity:0;transition:opacity .2s}
+.tav .bars i{width:4px;height:8px;border-radius:2px;background:var(--gold);animation:tbar .7s ease-in-out infinite}
+.tav .bars i:nth-child(2){animation-delay:.15s}.tav .bars i:nth-child(3){animation-delay:.3s}.tav .bars i:nth-child(4){animation-delay:.45s}
+.tcard.talk .bars{opacity:1}
+@keyframes tbar{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.6)}}
+.tinfo b{display:block;font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.25}
+.tinfo small{color:var(--on-night-muted)}
+.tctl{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:18px}
+.tctl .iconbtn{color:var(--on-night)}
+.tplay{width:64px;height:64px;border-radius:50%;border:0;background:var(--gold);color:#2a1d00;display:grid;place-items:center}
+.tplay svg.i{width:28px;height:28px;fill:currentColor}
+.trow{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.trow .seg{background:rgba(255,255,255,.1)}.trow .seg button{color:var(--on-night-muted)}
+.trow .seg button[aria-pressed="true"]{background:var(--gold);color:#2a1d00}
+.trow .toggle{color:var(--on-night)}
+.tnote{grid-column:1/-1;margin:0;font-size:.82rem;color:var(--on-night-muted)}
+.tnote:empty{display:none}
+.tlog{display:grid;gap:10px;min-height:120px}
+.tb{max-width:92%;border-radius:18px;padding:12px 14px;line-height:1.6;background:var(--card);box-shadow:var(--shadow)}
+.tb p{margin:0;white-space:pre-line;unicode-bidi:plaintext}
+.tb.t{justify-self:start;border-start-start-radius:6px}
+.tb.s{justify-self:end;background:var(--gold-soft);color:var(--ink);border-start-end-radius:6px}
+.tb.now{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.tb.ask p::before{content:"שאלה: ";font-weight:700;color:var(--gold-ink)}
+.tb.hint{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line)}
+.tb pre{direction:ltr;text-align:left;background:var(--night);color:#f4f5fb;border-radius:12px;padding:10px 12px;margin:8px 0 0;overflow-x:auto;font:500 .9rem/1.5 ui-monospace,Consolas,monospace;white-space:pre}
+.tq{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tq input{flex:1 1 180px;min-width:0;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-size:16px}
+.tend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tbox{position:sticky;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:6px;align-items:center;background:var(--card);border-radius:999px;padding:6px;box-shadow:0 0 0 1.5px var(--line),var(--shadow);z-index:5}
+.tbox input{flex:1;min-width:0;border:0;background:transparent;padding:10px 12px;font-size:16px;color:var(--ink);outline:none}
+.tmini{background:var(--gold);color:#2a1d00;flex:none}.tmini svg.i{fill:currentColor;width:20px;height:20px}
+.tmic.rec{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--bad) 25%,transparent)}}
+@media (min-width:900px){.tbox{bottom:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+</svg>
+<div id="app">
+  <nav class="rail" aria-label="ניווט ראשי">
+    <div class="brand"><span id="rail-logo"></span><b>English – Test 2</b></div>
+    <div id="rail-tabs" style="display:grid;gap:4px"></div>
+    <p class="foot">מבוסס על ההודעה של המורה, דף החזרה בדקדוק, Mindset Plus וסיכום The Giver</p>
+  </nav>
+  <div class="stage"><main id="screen" class="screen"></main></div>
+</div>
+<nav class="tabbar" aria-label="ניווט ראשי"><div class="row" id="tabs"></div></nav>
+<script>
+// ===== English Test No.2 (ט'2, 14/12) — לפי ההודעה של המורה בוואטסאפ, דף החזרה "A Day to Remember", Mindset Plus עמ' 38–39 ו-The Giver פרקים 3–7 =====
+const L = (s) => "⁦" + s + "⁩";
+const CFG = {
+  key: "eng-test2-t2-2026-12",
+  exam: [2026, 12, 14, 8],
+  title: "English – Test 2",
+  short: "English",
+  subjectLine: "מבחן שכבתי באנגלית · ט'2",
+  tagline: "Unseen, 5 tenses active & passive, Mindset vocabulary, The Giver ch. 3–7",
+  foot: "מבוסס על ההודעה של המורה, דף החזרה בדקדוק, Mindset Plus וסיכום The Giver",
+  sources: "התוכן נבנה מהודעת המבחן בוואטסאפ (המורה), דף החזרה \"A Day to Remember\", ספר Mindset Plus בליברי (עמ' 38–39) והסיכום של The Giver.",
+  tips: ["Answer in full sentences and use words from the question", "In passive: the object becomes the subject + correct form of BE + V3", "For The Giver – name the character, the chapter event, and explain WHY", "In the unseen – read the questions first, then find the line in the text"],
+  examNote: "מבנה המבחן: Unseen 50 נק', Grammar 20, Vocabulary 20, The Giver 10.",
+  skip: [],
+  fileName: "english-test2",
+  pal: { night: "#1d1b4b", night2: "#2d2a6e", gold: "#ff7a59", goldInk: "#7a2a12", goldSoft: "#ffe6de" }
+};
+const DATA = {
+topics: [
+{ id:"struct", short:"מבנה", title:"מבנה המבחן ו-Unseen", pages:"הודעת המורה · Test No.2",
+  body:`
+<div class="tablewrap"><table><tr><th>חלק</th><th>ניקוד</th><th>מה לומדים</th></tr>
+<tr><td>Unseen</td><td>50</td><td>קטע קריאה חדש ושאלות הבנה</td></tr>
+<tr><td>Grammar</td><td>20</td><td>5 זמנים בסיסיים – Active ו-Passive</td></tr>
+<tr><td>Vocabulary</td><td>20</td><td>Mindset Plus – Unit 2 "Who's a Spy?" (עמ' 38–39)</td></tr>
+<tr><td>The Giver</td><td>10</td><td>פרקים 3–7</td></tr></table></div>
+<p class="extra">בהודעה המקורית היו מספרי עמודים שונים לאוצר המילים (28–32 או 38–39). כאן מופיעות המילים מעמ' 38–39. כדאי לוודא עם המורה.</p>
+<h4>אסטרטגיות ל-Unseen</h4>
+<ol><li>קוראים את <b>הכותרת</b> ואת <b>השאלות</b> לפני הקטע.</li>
+<li>קוראים את הקטע פעם אחת ברצף, בלי להיתקע על מילים לא מוכרות.</li>
+<li>לכל שאלה מחפשים את ה<b>שורה</b> המתאימה. השאלות בדרך כלל לפי סדר הקטע.</li>
+<li>שאלה פתוחה: עונים במשפט מלא, ומעתיקים רק את החלק הרלוונטי.</li>
+<li>שאלות True/False: מצטטים את המשפט שמוכיח.</li>
+<li>מילות קישור חשובות: <b>however / but</b> (ניגוד), <b>because / since</b> (סיבה), <b>therefore / so</b> (תוצאה), <b>for example</b> (דוגמה).</li></ol>
+<p class="key">50 נקודות – חצי מהמבחן. לא מדלגים על שאלה: גם תשובה חלקית מקבלת נקודות.</p>`},
+{ id:"active", short:"זמנים", title:"5 הזמנים הבסיסיים – Active", pages:"דף \"A Day to Remember\"",
+  body:`
+<div class="tablewrap"><table><tr><th>Tense</th><th>מבנה</th><th>דוגמה</th></tr>
+<tr><td>Present Simple</td><td>V1 / V+s</td><td>She <b>writes</b> letters.</td></tr>
+<tr><td>Past Simple</td><td>V2</td><td>She <b>wrote</b> a letter.</td></tr>
+<tr><td>Present Progressive</td><td>am/is/are + V-ing</td><td>She <b>is writing</b> now.</td></tr>
+<tr><td>Past Progressive</td><td>was/were + V-ing</td><td>She <b>was writing</b> when I called.</td></tr>
+<tr><td>Future Simple</td><td>will + V1</td><td>She <b>will write</b> tomorrow.</td></tr></table></div>
+<h4>מילות זמן שעוזרות לזהות</h4>
+<dl><dt>Present Simple</dt><dd>every day, always, usually, often, never</dd>
+<dt>Past Simple</dt><dd>yesterday, last week, ago, in 2020</dd>
+<dt>Present Progressive</dt><dd>now, at the moment, look!, right now</dd>
+<dt>Past Progressive</dt><dd>while, when (פעולה ארוכה שנקטעה), at 8 pm yesterday</dd>
+<dt>Future Simple</dt><dd>tomorrow, next year, soon, in the future</dd></dl>
+<h4>שלילה ושאלה</h4>
+<ul><li>Present Simple: <b>don't / doesn't</b> + V1 · Does he play?</li>
+<li>Past Simple: <b>didn't</b> + V1 (לא V2!) · Did they go?</li>
+<li>Progressive: is not / was not + V-ing</li>
+<li>Future: <b>won't</b> + V1</li></ul>
+<p class="key">אחרי didn't / doesn't / will הפועל חוזר לצורת הבסיס: He didn't <b>go</b>, not "didn't went".</p>`},
+{ id:"passive", short:"סביל", title:"Passive – משפטים סבילים", pages:"דף \"A Day to Remember\"",
+  body:`
+<p>במשפט סביל המושא (מי שהפעולה נעשית עליו) הופך לנושא. משתמשים בו כשהפעולה חשובה יותר ממי שעשה אותה.</p>
+<p class="key">Passive = צורה מתאימה של <b>BE</b> + <b>V3</b> (Past Participle)</p>
+<div class="tablewrap"><table><tr><th>Tense</th><th>Passive</th><th>דוגמה</th></tr>
+<tr><td>Present Simple</td><td>am/is/are + V3</td><td>The room <b>is cleaned</b> every day.</td></tr>
+<tr><td>Past Simple</td><td>was/were + V3</td><td>The cake <b>was eaten</b>.</td></tr>
+<tr><td>Present Progressive</td><td>am/is/are <b>being</b> + V3</td><td>The car <b>is being fixed</b>.</td></tr>
+<tr><td>Past Progressive</td><td>was/were <b>being</b> + V3</td><td>The house <b>was being painted</b>.</td></tr>
+<tr><td>Future Simple</td><td>will be + V3</td><td>The letter <b>will be sent</b>.</td></tr></table></div>
+<h4>איך הופכים Active ל-Passive</h4>
+<ol><li>מוצאים את המושא: Tom <u>fixed</u> <b>the bike</b>.</li>
+<li>הוא עובר להתחלה: <b>The bike</b> …</li>
+<li>מזהים את הזמן (Past Simple) ומוסיפים BE באותו זמן: was</li>
+<li>הפועל ב-V3: fixed → The bike <b>was fixed</b> (by Tom).</li></ol>
+<p>שלילה: The bike <b>wasn't</b> fixed. · The letter <b>won't be</b> sent.</p>
+<h4>V3 של פעלים חריגים שכדאי לדעת</h4>
+<p>write–wrote–<b>written</b> · eat–ate–<b>eaten</b> · build–built–<b>built</b> · make–made–<b>made</b> · take–took–<b>taken</b> · give–gave–<b>given</b> · send–sent–<b>sent</b> · find–found–<b>found</b> · see–saw–<b>seen</b> · break–broke–<b>broken</b> · steal–stole–<b>stolen</b> · choose–chose–<b>chosen</b></p>`},
+{ id:"vocabA", short:"מילים A", title:"Vocabulary – Who's a Spy? (A)", pages:"Mindset Plus עמ' 38",
+  body:`
+<dl>
+<dt>apart from</dt><dd>חוץ מ-, מלבד</dd>
+<dt>assess</dt><dd>להעריך (assess a situation / your chances)</dd>
+<dt>battle</dt><dd>קרב (battle = fight)</dd>
+<dt>broadcast</dt><dd>לשדר / שידור (on radio / TV)</dd>
+<dt>candle</dt><dd>נר</dd>
+<dt>code</dt><dd>קוד, צופן</dd>
+<dt>ensure</dt><dd>לוודא, להבטיח שמשהו יקרה</dd>
+<dt>equally</dt><dd>באופן שווה</dd>
+<dt>face-to-face</dt><dd>פנים אל פנים</dd>
+<dt>haircut</dt><dd>תספורת</dd>
+<dt>intend</dt><dd>להתכוון</dd>
+<dt>no way</dt><dd>בשום אופן לא, "אין מצב"</dd>
+<dt>nuclear</dt><dd>גרעיני (nuclear energy / power station)</dd>
+<dt>power</dt><dd>כוח, עוצמה, חשמל</dd>
+<dt>secretary</dt><dd>מזכיר/ה</dd>
+<dt>stay</dt><dd>להישאר (stay awake / quiet)</dd>
+<dt>stone</dt><dd>אבן</dd>
+</dl>
+<p class="key">צירופים מהתרגיל: nuclear power station · broadcast on TV · assess a situation · stay awake · a long battle.</p>`},
+{ id:"vocabB", short:"מילים B", title:"Vocabulary – Who's a Spy? (B)", pages:"Mindset Plus עמ' 39",
+  body:`
+<dl>
+<dt>against</dt><dd>נגד</dd>
+<dt>agent</dt><dd>סוכן (secret agent)</dd>
+<dt>confirm</dt><dd>לאשר</dd>
+<dt>desire</dt><dd>רצון חזק, תשוקה</dd>
+<dt>disappoint</dt><dd>לאכזב</dd>
+<dt>government</dt><dd>ממשלה</dd>
+<dt>identity</dt><dd>זהות (secret identity)</dd>
+<dt>interview</dt><dd>ראיון / לראיין</dd>
+<dt>oppose</dt><dd>להתנגד</dd>
+<dt>pass</dt><dd>להעביר (pass information) / לעבור</dd>
+<dt>political</dt><dd>פוליטי</dd>
+<dt>spot</dt><dd>לזהות, להבחין ב-</dd>
+<dt>spy</dt><dd>מרגל / לרגל</dd>
+<dt>the West</dt><dd>המערב (מדינות מערב אירופה וארה"ב)</dd>
+</dl>
+<p>בעמוד יש גם קטע השלמה על The Scarlet Pimpernel – גיבור עם <b>זהות סודית</b> שהציל אנשים בזמן המהפכה הצרפתית.</p>
+<p class="key">oppose = be against · spot = notice · confirm = say it is true</p>`},
+{ id:"giver", short:"The Giver", title:"The Giver – Chapters 3–7", pages:"Lois Lowry · פרקים 3–7",
+  body:`
+<p>בקהילה של ג'ונאס הכול "אותו דבר" (<b>Sameness</b>): אין צבעים, אין בחירה, והזקנים (Elders) מחליטים על הכול.</p>
+<dl>
+<dt>Chapter 3 – שונות ואינדיבידואליות</dt><dd>Gabriel, התינוק שאביו של ג'ונאס מטפל בו, בעל <b>עיניים בהירות</b> כמו של ג'ונאס – דבר נדיר. ג'ונאס רואה את <b>התפוח</b> "משתנה" לרגע כשהוא זורק אותו עם Asher.</dd>
+<dt>Chapter 4 – טיפול, זקנה ושחרור</dt><dd>ג'ונאס מתנדב ב-<b>House of the Old</b> ורוחץ את <b>Larissa</b>. היא מספרת על טקס ה-<b>release</b> של <b>Roberto</b>, שנחגג. ג'ונאס עדיין לא יודע מה באמת קורה ב-release.</dd>
+<dt>Chapter 5 – שליטה ברגשות</dt><dd>ג'ונאס חולם על <b>Fiona</b>. אמו מסבירה שאלה ה-<b>Stirrings</b> (הרגשות הראשונים של התבגרות) ונותנת לו <b>כדור</b> שהוא יצטרך לקחת כל יום. כך הקהילה מדכאת רגשות.</dd>
+<dt>Chapter 6 – התבגרות, אובדן וחוקי הקהילה</dt><dd><b>December Ceremony</b>: כל גיל מקבל משהו (למשל אופניים בגיל 9). משפחה שאיבדה ילד (Caleb) מקבלת ילד חדש עם אותו שם – <b>Ceremony of Replacement</b>. Gabriel מקבל <b>עוד שנה</b> כדי לא להשתחרר.</dd>
+<dt>Chapter 7 – חופש בחירה</dt><dd><b>Ceremony of Twelve</b>: כל ילד מקבל <b>Assignment</b> (מקצוע) שהזקנים בחרו לו. <b>Asher</b> – Assistant Director of Recreation, <b>Fiona</b> – Caretaker of the Old. ה-Chief Elder <b>מדלגת על ג'ונאס</b>, והוא מבוהל.</dd>
+</dl>
+<p class="key">הרעיון המרכזי: הקהילה ויתרה על בחירה, רגשות ושונות כדי שיהיו סדר, ביטחון ושוויון.</p>`}
+],
+mcq: [
+{t:"struct",q:"כמה נקודות שווה ה-Unseen במבחן?",o:["50","20","10","30"],e:"Unseen 50, Grammar 20, Vocabulary 20, The Giver 10."},
+{t:"struct",q:"מה הצעד הראשון המומלץ ב-Unseen?",o:["לקרוא את הכותרת והשאלות לפני הקטע","לתרגם כל מילה בקטע","לענות על השאלה האחרונה קודם","לקרוא רק את הפסקה הראשונה"],e:"כשיודעים מה שואלים, יודעים מה לחפש בקטע."},
+{t:"struct",q:L("The word \"however\" in a text shows…"),o:["contrast (ניגוד)","a reason (סיבה)","a result (תוצאה)","an example (דוגמה)"],e:"however = אולם, אבל – ניגוד."},
+{t:"struct",q:L("The word \"therefore\" in a text shows…"),o:["a result (תוצאה)","contrast (ניגוד)","time (זמן)","an example (דוגמה)"],e:"therefore = לכן."},
+{t:"active",q:L("Choose: \"Look! The children ___ in the garden.\""),o:[L("are playing"),L("play"),L("played"),L("were playing")],e:"Look! = עכשיו → Present Progressive."},
+{t:"active",q:L("Choose: \"We ___ to Eilat last summer.\""),o:[L("went"),L("go"),L("are going"),L("will go")],e:"last summer → Past Simple."},
+{t:"active",q:L("Choose: \"I ___ TV when the phone rang.\""),o:[L("was watching"),L("watched"),L("am watching"),L("will watch")],e:"פעולה ארוכה שנקטעה → Past Progressive."},
+{t:"active",q:L("Choose: \"She ___ her homework every evening.\""),o:[L("does"),L("did"),L("is doing"),L("was doing")],e:"every evening → Present Simple, she → does."},
+{t:"active",q:L("Which sentence is correct?"),o:[L("He didn't go to school yesterday."),L("He didn't went to school yesterday."),L("He don't went to school yesterday."),L("He not go to school yesterday.")],e:"didn't + V1 (go)."},
+{t:"active",q:L("Choose: \"Next year I ___ fifteen.\""),o:[L("will be"),L("am"),L("was"),L("am being")],e:"Next year → Future Simple."},
+{t:"passive",q:L("Active: \"Tom fixed the bike.\" → Passive:"),o:[L("The bike was fixed by Tom."),L("The bike is fixed by Tom."),L("The bike fixed by Tom."),L("Tom was fixed by the bike.")],e:"Past Simple → was + V3."},
+{t:"passive",q:L("Active: \"They clean the classroom every day.\" → Passive:"),o:[L("The classroom is cleaned every day."),L("The classroom was cleaned every day."),L("The classroom is cleaning every day."),L("The classroom cleans every day.")],e:"Present Simple → is + V3."},
+{t:"passive",q:L("Active: \"Workers are building a new school.\" → Passive:"),o:[L("A new school is being built."),L("A new school is built."),L("A new school was being built."),L("A new school is building.")],e:"Present Progressive → is being + V3."},
+{t:"passive",q:L("Active: \"Someone was painting the house.\" → Passive:"),o:[L("The house was being painted."),L("The house was painted."),L("The house is being painted."),L("The house was painting.")],e:"Past Progressive → was being + V3."},
+{t:"passive",q:L("Active: \"The teacher will send the results.\" → Passive:"),o:[L("The results will be sent."),L("The results will sent."),L("The results will be send."),L("The results are sent.")],e:"Future → will be + V3 (sent)."},
+{t:"passive",q:L("Choose: \"The letters ___ yesterday.\""),o:[L("were written"),L("was written"),L("were wrote"),L("are written")],e:"letters = רבים, yesterday = עבר → were + written."},
+{t:"passive",q:"מה המבנה של Passive בכל הזמנים?",o:["BE בזמן המתאים + V3","have + V3","BE + V-ing","will + V1"],e:"הזמן מתבטא בצורה של BE, והפועל תמיד ב-V3."},
+{t:"passive",q:L("Negative passive: \"The cake ___ by the children.\" (past)"),o:[L("wasn't eaten"),L("didn't eaten"),L("wasn't ate"),L("didn't eat")],e:"שלילה בסביל: was not + V3."},
+{t:"vocabA",q:L("\"broadcast\" means…"),o:["לשדר ברדיו או בטלוויזיה","להעריך מצב","לוודא","להתכוון"],e:"broadcast on radio / TV."},
+{t:"vocabA",q:L("\"assess\" means…"),o:["להעריך","לאשר","להתנגד","לאכזב"],e:"assess a situation / your chances."},
+{t:"vocabA",q:L("\"ensure\" means…"),o:["לוודא שמשהו יקרה","להישאר","לשדר","לזהות"],e:"ensure = make sure."},
+{t:"vocabA",q:L("Complete: \"a nuclear power ___\""),o:[L("station"),L("candle"),L("haircut"),L("stone")],e:"nuclear power station = תחנת כוח גרעינית."},
+{t:"vocabA",q:L("\"apart from\" means…"),o:["חוץ מ-, מלבד","פנים אל פנים","באופן שווה","נגד"],e:"Apart from Dan, everyone came."},
+{t:"vocabA",q:L("\"intend\" means…"),o:["להתכוון","להבטיח","להעריך","להישאר"],e:"I intend to study tonight."},
+{t:"vocabB",q:L("\"oppose\" means…"),o:["להתנגד","לאשר","לאכזב","לראיין"],e:"oppose = be against."},
+{t:"vocabB",q:L("\"spot\" means…"),o:["לזהות, להבחין","לרגל","להעביר","לאשר"],e:"I spotted him in the crowd."},
+{t:"vocabB",q:L("\"identity\" means…"),o:["זהות","ממשלה","רצון","סוכן"],e:"a secret identity = זהות סודית."},
+{t:"vocabB",q:L("\"confirm\" means…"),o:["לאשר","לאכזב","להתנגד","לזהות"],e:"confirm = say that something is true."},
+{t:"vocabB",q:L("\"disappoint\" means…"),o:["לאכזב","להתנגד","להעריך","להתכוון"],e:"The results disappointed him."},
+{t:"vocabB",q:L("\"government\" means…"),o:["ממשלה","מערב","זהות","מזכירה"],e:"political / government – פוליטיקה וממשל."},
+{t:"giver",q:"מה מיוחד ב-Gabriel (פרק 3)?",o:["יש לו עיניים בהירות כמו של ג'ונאס","הוא הבן של Asher","הוא כבר בן 12","הוא נבחר להיות ה-Giver"],e:"עיניים בהירות הן נדירות בקהילה ומרמזות על קשר לג'ונאס."},
+{t:"giver",q:"איפה ג'ונאס מתנדב בפרק 4?",o:["House of the Old","Nurturing Center","Hall of Open Records","Recreation Center"],e:"שם הוא רוחץ את Larissa."},
+{t:"giver",q:"מה מספרת Larissa על Roberto?",o:["שהיה לו טקס release חגיגי","שהוא נעלם בלילה","שהוא נבחר להיות זקן הקהילה","שהוא עבר לקהילה אחרת בגלל עבירה"],e:"Larissa מתארת חגיגה. ג'ונאס עדיין לא יודע מה זה באמת."},
+{t:"giver",q:"מה ג'ונאס מקבל מאמו אחרי החלום על Fiona (פרק 5)?",o:["כדור נגד ה-Stirrings","עונש","אופניים","את ה-Assignment שלו"],e:"הכדור מדכא את הרגשות – שליטה ברגשות."},
+{t:"giver",q:"איזה Assignment מקבל Asher (פרק 7)?",o:["Assistant Director of Recreation","Caretaker of the Old","Nurturer","Receiver of Memory"],e:"Fiona מקבלת Caretaker of the Old."},
+{t:"giver",q:"מה קורה לג'ונאס בטקס השתים-עשרה (פרק 7)?",o:["ה-Chief Elder מדלגת עליו","הוא מקבל Assignment של מטפל","הוא משתחרר מהקהילה","הוא מקבל את Gabriel"],e:"הדילוג מבהיל אותו ואת כולם."},
+{t:"giver",q:"מה המשמעות של Sameness בקהילה?",o:["כולם ודברים דומים, בלי שונות ובחירה","כולם מקבלים מתנות זהות","כל המשפחות גרות באותו בית","כולם בוחרים מקצוע לבד"],e:"הקהילה ויתרה על שונות כדי לשמור על סדר וביטחון."}
+],
+open: [
+{t:"giver",q:"Why does the community prefer Sameness? Give an example from chapters 3–7.",p:["Sameness = no differences, no choices","It keeps order, safety and no conflict","Example: pale eyes are unusual / rude to mention differences","Example: Elders choose Assignments, spouses, children","Your own opinion (optional)"],m:"The community prefers Sameness because it keeps order and safety. When everyone is the same and the Elders make all the choices, there are no conflicts and no wrong decisions. For example, in chapter 3 it is rude to talk about differences, like Jonas's and Gabriel's pale eyes, and in chapter 7 the Elders choose each child's Assignment. The price is that people lose their freedom and individuality."},
+{t:"giver",q:"What are the Stirrings, and how does the community deal with them? (ch. 5)",p:["Jonas dreams about Fiona","Stirrings = first feelings of growing up / attraction","His mother tells him to take a pill","Every day, until he is old","Shows control of feelings"],m:"In chapter 5 Jonas tells his family about a dream he had about Fiona. His mother explains that these are the Stirrings – the first feelings of growing up. She gives him a pill that he must take every day. This shows how the community controls people's feelings so that everyone stays calm and the same."},
+{t:"giver",q:"Describe the Ceremony of Twelve. What happens to Asher, Fiona and Jonas? (ch. 7)",p:["Twelves get Assignments (jobs) from the Elders","Asher – Assistant Director of Recreation","Fiona – Caretaker of the Old","Jonas is skipped","Jonas feels scared / ashamed"],m:"At the Ceremony of Twelve the Chief Elder gives every Twelve an Assignment, a job chosen by the Elders after watching them for years. Asher becomes Assistant Director of Recreation, and Fiona becomes Caretaker of the Old. When Jonas's number comes, the Chief Elder skips him, and he feels frightened and confused because he doesn't know what he did wrong."},
+{t:"passive",q:"Change to passive: (1) Dan writes the report. (2) They built the bridge in 1990. (3) She is cooking dinner. (4) Someone was watching us. (5) They will open the shop.",p:["The report is written by Dan.","The bridge was built in 1990.","Dinner is being cooked.","We were being watched.","The shop will be opened."],m:"1. The report is written by Dan.\n2. The bridge was built in 1990.\n3. Dinner is being cooked (by her).\n4. We were being watched.\n5. The shop will be opened."},
+{t:"active",q:"Write one sentence in each of the 5 tenses about your day (active), with a time word.",p:["Present Simple + every day / usually","Past Simple + yesterday / ago","Present Progressive + now","Past Progressive + while / when","Future Simple + tomorrow"],m:"I usually walk to school.\nYesterday I played football.\nRight now I am studying English.\nI was eating lunch when my friend called.\nTomorrow I will take the test."},
+{t:"vocabA",q:"Write a sentence with each word: broadcast, ensure, assess, apart from, face-to-face.",p:["broadcast – on TV / radio","ensure – make sure","assess – judge a situation","apart from – except","face-to-face – in person"],m:"The game was broadcast on TV.\nPlease ensure that the door is locked.\nThe doctor assessed the situation quickly.\nApart from Maya, everyone passed the test.\nWe met face-to-face for the first time."}
+],
+cards: [
+["struct","מבנה המבחן","Unseen 50 · Grammar 20 · Vocabulary 20 · The Giver 10"],
+["struct","however / although","ניגוד – אולם / למרות ש"],
+["struct","because / since","סיבה – כי / מכיוון ש"],
+["active","Present Progressive","am/is/are + V-ing · now, Look!"],
+["active","Past Progressive","was/were + V-ing · while, when"],
+["active","didn't + ?","V1 – He didn't go"],
+["passive","Passive formula","BE (בזמן הנכון) + V3"],
+["passive","Present Progressive Passive","am/is/are being + V3 · is being built"],
+["passive","Past Progressive Passive","was/were being + V3 · was being painted"],
+["passive","Future Passive","will be + V3 · will be sent"],
+["passive","write / eat / steal – V3","written / eaten / stolen"],
+["vocabA","broadcast","לשדר (ברדיו / בטלוויזיה)"],
+["vocabA","assess","להעריך (מצב, סיכויים)"],
+["vocabA","ensure","לוודא, להבטיח"],
+["vocabA","intend","להתכוון"],
+["vocabA","apart from","חוץ מ-, מלבד"],
+["vocabB","oppose","להתנגד"],
+["vocabB","spot","לזהות, להבחין"],
+["vocabB","confirm","לאשר"],
+["vocabB","identity","זהות"],
+["giver","Gabriel","תינוק עם עיניים בהירות שאביו של ג'ונאס מטפל בו; מקבל עוד שנה"],
+["giver","Larissa & Roberto","זקנה ב-House of the Old; מספרת על טקס ה-release של Roberto"],
+["giver","Stirrings","רגשות ההתבגרות הראשונים – מדוכאים בכדור יומי"],
+["giver","Asher / Fiona – Assignments","Asher: Assistant Director of Recreation · Fiona: Caretaker of the Old"]
+],
+match: [
+{id:"tenses",name:"Active ← Passive",pairs:[["They clean it","It is cleaned"],["They cleaned it","It was cleaned"],["They are cleaning it","It is being cleaned"],["They were cleaning it","It was being cleaned"],["They will clean it","It will be cleaned"]]},
+{id:"vocA",name:"מילה ← פירוש (A)",pairs:[["battle","קרב"],["candle","נר"],["equally","באופן שווה"],["haircut","תספורת"],["stone","אבן"],["secretary","מזכיר/ה"]]},
+{id:"vocB",name:"מילה ← פירוש (B)",pairs:[["against","נגד"],["agent","סוכן"],["desire","רצון חזק"],["interview","ראיון"],["political","פוליטי"],["the West","המערב"]]},
+{id:"giver",name:"The Giver ← פרק",pairs:[["Gabriel's pale eyes, the apple","Chapter 3"],["Larissa, House of the Old","Chapter 4"],["Dream about Fiona, the pill","Chapter 5"],["December Ceremony, Caleb","Chapter 6"],["Ceremony of Twelve, Jonas skipped","Chapter 7"]]}
+]
+};
+
+// שיעורים מדוברים של המורה. lang:"en" = משפט שנאמר במבטא אנגלי
+DATA.lessons = {
+struct: [
+  "בוא נתחיל מהמבנה של המבחן, כי כשיודעים איך הוא בנוי, יודעים על מה להשקיע.",
+  "יש ארבעה חלקים. Unseen, קטע קריאה חדש, שווה חמישים נקודות, חצי מהמבחן. דקדוק שווה עשרים. אוצר מילים עשרים. ו-The Giver עשר נקודות.",
+  "עכשיו איך פותרים Unseen. קודם קוראים את הכותרת ואת השאלות, לפני הקטע. ככה כבר יודעים מה לחפש.",
+  "אחר כך קוראים את הקטע פעם אחת ברצף. לא נתקעים על מילה שלא מכירים, ממשיכים הלאה. בדרך כלל מבינים אותה מההקשר.",
+  "לכל שאלה מחפשים את השורה המתאימה בקטע. השאלות בדרך כלל מסודרות לפי הסדר של הקטע, וזה עוזר מאוד.",
+  "בשאלה פתוחה עונים במשפט מלא, ומעתיקים רק את החלק שרלוונטי. ובשאלות של נכון או לא נכון, מצטטים את המשפט שמוכיח את התשובה.",
+  "מילות קישור עוזרות להבין את הקטע. however ו-but מסמנות ניגוד. because ו-since מסמנות סיבה. therefore ו-so מסמנות תוצאה. ו-for example מסמן דוגמה.",
+  { say: "It was raining. However, we went to the beach.", lang: "en" },
+  { q: "במשפט ששמעת, מה המילה however אומרת לנו?", a: "שיש ניגוד: ירד גשם, ובכל זאת הלכנו לים." },
+  "וטיפ אחרון: לא מדלגים על אף שאלה. גם תשובה חלקית מקבלת נקודות."
+],
+active: [
+  "עכשיו דקדוק: חמשת הזמנים הבסיסיים. בוא נעבור על כל אחד, עם דוגמה.",
+  "Present Simple, הווה פשוט: משהו שקורה באופן קבוע, כמו הרגל. בגוף שלישי יחיד, הוא או היא, מוסיפים s לפועל.",
+  { say: "She writes letters every day.", lang: "en" },
+  "Past Simple, עבר פשוט: משהו שקרה ונגמר. משתמשים בצורה השנייה של הפועל.",
+  { say: "She wrote a letter yesterday.", lang: "en" },
+  "Present Progressive, הווה מתמשך: משהו שקורה עכשיו, ממש ברגע הזה. am, is או are, ועוד הפועל עם ing.",
+  { say: "She is writing a letter now.", lang: "en" },
+  "Past Progressive, עבר מתמשך: פעולה ארוכה בעבר, הרבה פעמים פעולה שנקטעה באמצע. was או were, ועוד ing.",
+  { say: "She was writing when I called.", lang: "en" },
+  "Future Simple, עתיד: will ועוד הפועל בצורת הבסיס.",
+  { say: "She will write tomorrow.", lang: "en" },
+  "איך מזהים איזה זמן צריך? לפי מילות הזמן. every day, always ו-usually, זה הווה פשוט. yesterday, ago ו-last week, זה עבר פשוט. now ו-at the moment, זה הווה מתמשך. while, עבר מתמשך. ו-tomorrow או next year, עתיד.",
+  { q: "איזה זמן צריך במשפט: Look! The baby ... (sleep)?", show: "Look! The baby ___ (sleep).", a: "Present Progressive: The baby is sleeping. המילה Look אומרת שזה קורה עכשיו." },
+  "ועכשיו הטעות הכי נפוצה: אחרי didn't, doesn't או will, הפועל חוזר לצורת הבסיס. אומרים He didn't go, ולא didn't went.",
+  { say: "He didn't go to school yesterday.", lang: "en" },
+  { q: "איפה הטעות במשפט: She doesn't plays football?", a: "אחרי doesn't הפועל חוזר לבסיס, בלי s. הנכון: She doesn't play football." },
+  "לסיכום: תזהה את מילת הזמן, תבחר את המבנה, ותזכור שאחרי did, does ו-will בא פועל בסיס."
+],
+passive: [
+  "עכשיו סביל, Passive. במשפט סביל, מי שהפעולה נעשתה עליו הופך לנושא של המשפט. משתמשים בזה כשהפעולה חשובה יותר ממי שעשה אותה.",
+  "הנוסחה תמיד אותה נוסחה: צורה של be, ועוד הצורה השלישית של הפועל, V3.",
+  { say: "The room is cleaned every day.", lang: "en" },
+  "זה הווה פשוט, אז be בהווה: is או are. ובעבר פשוט, was או were.",
+  { say: "The cake was eaten.", lang: "en" },
+  "בהווה מתמשך מוסיפים being: is being ועוד V3. ובעבר מתמשך, was being. ובעתיד, will be.",
+  { say: "The car is being fixed. The letter will be sent.", lang: "en" },
+  "בוא נהפוך משפט פעיל לסביל, צעד אחר צעד. המשפט הוא Tom fixed the bike.",
+  "צעד ראשון: מוצאים את המושא, על מה עשו את הפעולה. זה the bike. צעד שני: הוא עובר להתחלה. צעד שלישי: מזהים את הזמן. fixed זה עבר פשוט, אז מוסיפים was. צעד רביעי: הפועל ב-V3.",
+  { say: "The bike was fixed by Tom.", lang: "en" },
+  { q: "הפוך לסביל: They will send the letter.", a: "The letter will be sent. בעתיד: will be ועוד V3." },
+  "וחשוב לדעת את הצורה השלישית של הפעלים החריגים, למשל write, written. eat, eaten. build, built. steal, stolen.",
+  { q: "הפוך לסביל: Someone stole my phone.", a: "My phone was stolen. עבר פשוט: was ועוד V3, ו-V3 של steal הוא stolen." },
+  "לסיכום: be בזמן המתאים, ועוד V3. מושא עובר להתחלה, ומי שעשה את הפעולה בא בסוף אחרי by, אם בכלל."
+],
+vocabA: [
+  "עכשיו אוצר מילים מהיחידה Who's a Spy, החלק הראשון. אני אגיד מילה, ואסביר אותה.",
+  "apart from פירושו חוץ מ, מלבד. assess זה להעריך, למשל assess a situation, להעריך מצב. battle זה קרב.",
+  { say: "Apart from Tom, everyone came. We need to assess the situation.", lang: "en" },
+  "broadcast זה לשדר, או שידור, ברדיו או בטלוויזיה. candle זה נר. code זה קוד, או צופן.",
+  "ensure זה לוודא, להבטיח שמשהו יקרה. equally פירושו באופן שווה. face to face זה פנים אל פנים. haircut זה תספורת.",
+  { say: "Please ensure that the door is locked.", lang: "en" },
+  { q: "מה פירוש המילה ensure?", a: "לוודא, להבטיח שמשהו יקרה. כמו make sure." },
+  "intend זה להתכוון. no way זה בשום אופן לא, כמו אין מצב. nuclear זה גרעיני, למשל nuclear power station, תחנת כוח גרעינית.",
+  "power זה כוח, עוצמה או חשמל. secretary זה מזכיר או מזכירה. stay זה להישאר, למשל stay awake. ו-stone זה אבן.",
+  { q: "איך אומרים באנגלית להישאר ער?", a: "stay awake." },
+  "תזכור את הצירופים מהתרגיל: nuclear power station, broadcast on TV, assess a situation, stay awake, ו-a long battle."
+],
+vocabB: [
+  "החלק השני של המילים. against זה נגד. agent זה סוכן, למשל secret agent. confirm זה לאשר.",
+  "desire זה רצון חזק, תשוקה. disappoint זה לאכזב. government זה ממשלה.",
+  { say: "I don't want to disappoint my parents.", lang: "en" },
+  "identity זה זהות, למשל secret identity, זהות סודית. interview זה ראיון, או לראיין. oppose זה להתנגד.",
+  { q: "איזו מילה פירושה כמו be against?", a: "oppose, להתנגד." },
+  "pass זה להעביר, למשל pass information, להעביר מידע. political זה פוליטי. spot זה לזהות, להבחין במשהו. spy זה מרגל, או לרגל. ו-the West זה המערב, מדינות מערב אירופה וארצות הברית.",
+  { say: "The spy passed secret information to the government.", lang: "en" },
+  { q: "מה פירוש spot במשפט: I spotted him in the crowd?", a: "זיהיתי אותו, הבחנתי בו בתוך הקהל. spot זה כמו notice." },
+  "ובעמוד יש גם קטע על The Scarlet Pimpernel, גיבור עם זהות סודית שהציל אנשים בזמן המהפכה הצרפתית. שם תפגוש הרבה מהמילים האלה.",
+  "לסיכום, שלושה זוגות לזכור: oppose זה be against, spot זה notice, ו-confirm זה לומר שמשהו נכון."
+],
+giver: [
+  "עכשיו The Giver, פרקים שלוש עד שבע. בוא נזכיר את הרקע: בקהילה של ג'ונאס הכול אותו דבר, Sameness. אין צבעים, אין בחירה, והזקנים מחליטים על הכול.",
+  "בפרק שלוש מופיע גבריאל, Gabriel, התינוק שאבא של ג'ונאס מטפל בו. יש לו עיניים בהירות כמו של ג'ונאס, וזה נדיר. וג'ונאס רואה תפוח משתנה לרגע כשהוא זורק אותו עם אשר.",
+  "בפרק ארבע ג'ונאס מתנדב בבית הזקנים, ורוחץ את לריסה. היא מספרת לו על הטקס של השחרור, release, של רוברטו, שנחגג. ג'ונאס עדיין לא יודע מה באמת קורה בשחרור.",
+  "בפרק חמש ג'ונאס חולם על פיונה. אמא שלו מסבירה שאלה ה-Stirrings, הרגשות הראשונים של ההתבגרות, ונותנת לו כדור שהוא יצטרך לקחת כל יום. ככה הקהילה מדכאת רגשות.",
+  { q: "מה הם ה-Stirrings, ואיך הקהילה מטפלת בהם?", a: "הרגשות הראשונים של התבגרות. הקהילה נותנת כדור כל יום כדי לדכא אותם." },
+  "בפרק שש יש את טקס דצמבר. כל גיל מקבל משהו, למשל אופניים בגיל תשע. משפחה שאיבדה ילד בשם קיילב מקבלת ילד חדש עם אותו שם, בטקס ההחלפה. וגבריאל מקבל עוד שנה, כדי שלא ישחררו אותו.",
+  "בפרק שבע, טקס השתים עשרה. כל ילד מקבל מקצוע שהזקנים בחרו בשבילו. אשר מקבל עוזר מנהל הפנאי, ופיונה מקבלת טיפול בזקנים. וראש הזקנים מדלגת על ג'ונאס, והוא מבוהל.",
+  { q: "מה קרה לג'ונאס בטקס השתים עשרה?", a: "ראש הזקנים דילגה עליו ולא נתנה לו מקצוע, והוא נבהל." },
+  "והרעיון המרכזי של הספר: הקהילה ויתרה על בחירה, על רגשות ועל שונות, כדי שיהיו סדר, ביטחון ושוויון. במבחן כדאי להסביר את זה עם דוגמה מאחד הפרקים.",
+  "זהו, עברנו על הכול. בהצלחה במבחן!"
+]
+};
+
+</script>
+<script>
+(function () {
+  "use strict";
+  document.documentElement.lang = "he";
+  document.documentElement.dir = "rtl";
+
+  /* ================= state ================= */
+  const KEY = CFG.key;
+  const S = Object.assign(
+    { name: "", onboarded: false, theme: "auto", known: {}, learned: {}, drafts: {}, checks: {}, best: 0, days: [], quizzes: 0, lastTopic: null },
+    (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })()
+  );
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  const studied = () => { const t = today(); if (!S.days.includes(t)) { S.days.push(t); S.days = S.days.slice(-60); } save(); };
+  function streak() {
+    const set = new Set(S.days); let n = 0; const d = new Date();
+    if (!set.has(today())) d.setDate(d.getDate() - 1);
+    while (set.has(`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`)) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function applyTheme() { if (S.theme === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", S.theme); }
+  applyTheme();
+
+  /* ================= helpers ================= */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+  const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const P = {
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    exam: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+    cards: '<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
+    quiz: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+    link: '<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><path d="M8 12h8"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    gear: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    back: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    fwd: '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3 0 1.66 1.34 3 2.5 3z"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    shuffle: '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+    flip: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    chev: '<path d="m6 9 6 6 6-6"/>',
+    star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    play: '<path d="m6 3 14 9-14 9z"/>',
+    mic: '<path d="M4 18v-1a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1"/><circle cx="12" cy="7" r="4"/><path d="M3 21h18"/>',
+    alert: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'
+  };
+  const ic = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+  const LOGO = (size = 40) => `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="${CFG.pal.night}"/><path d="M14 46c6-3 12-3 18 0 6-3 12-3 18 0v6c-6-3-12-3-18 0-6-3-12-3-18 0z" fill="#e9ecf7"/><path d="M32 46V52" stroke="${CFG.pal.night}" stroke-width="1.5"/><g class="flame-anim"><path d="M32 10c6 7 10 12 10 18a10 10 0 0 1-20 0c0-4 2-7 4-9 0 4 2 6 4 6-1-5 0-10 2-15z" fill="${CFG.pal.gold}"/><path d="M32 24c3 3 4 5 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#fff3d4"/></g></svg>`;
+
+  const T = Object.fromEntries(DATA.topics.map((t, i) => [t.id, Object.assign(t, { n: i + 1 })]));
+  DATA.cards = DATA.cards.map((c, i) => (Array.isArray(c) ? { id: "c" + i, t: c[0], q: c[1], a: c[2] } : c));
+  DATA.open.forEach((o, i) => (o.id = "o" + i));
+  const EXAM = new Date(CFG.exam[0], CFG.exam[1]-1, CFG.exam[2], CFG.exam[3]||8, 0, 0);
+
+  function progress() {
+    const L = DATA.topics.filter((t) => S.learned[t.id]).length / DATA.topics.length;
+    const K = DATA.cards.filter((c) => S.known[c.id] === true).length / DATA.cards.length;
+    const O = DATA.open.filter((o) => (S.checks[o.id] || []).filter(Boolean).length >= Math.ceil(o.p.length * 0.6)).length / DATA.open.length;
+    return Math.round((L * 0.35 + K * 0.3 + (S.best / 100) * 0.2 + O * 0.15) * 100);
+  }
+  function countdown() {
+    const ms = EXAM - new Date();
+    if (ms <= 0) return "המבחן היום. בהצלחה!";
+    const d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5);
+    if (d === 0) return `עוד ${h} שעות למבחן`;
+    return `עוד ${d === 1 ? "יום" : d + " ימים"} ו-${h} שעות למבחן`;
+  }
+
+  /* ================= UI primitives ================= */
+  function toast(msg) {
+    $$(".toast").forEach((t) => t.remove());
+    const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 2200);
+  }
+  function sheet(html, onMount) {
+    closeSheet();
+    const scrim = document.createElement("div"); scrim.className = "scrim";
+    const sh = document.createElement("div"); sh.className = "sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
+    sh.innerHTML = `<div class="grab"></div><div class="in">${html}</div>`;
+    scrim.onclick = closeSheet; document.body.append(scrim, sh);
+    onMount && onMount(sh);
+    const f = sh.querySelector("button,input,select"); f && f.focus();
+    return sh;
+  }
+  function closeSheet() { $$(".scrim,.sheet").forEach((e) => e.remove()); }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+  function confirmSheet(title, text, yes, onYes) {
+    sheet(`<h2>${esc(title)}</h2><p class="muted" style="margin:0">${esc(text)}</p><div class="btnrow"><button class="btn ghost" data-a="no">ביטול</button><button class="btn bad" data-a="yes">${esc(yes)}</button></div>`, (sh) => {
+      sh.querySelector('[data-a="no"]').onclick = closeSheet;
+      sh.querySelector('[data-a="yes"]').onclick = () => { closeSheet(); onYes(); };
+    });
+  }
+  function confetti() {
+    if (reduce()) return;
+    const c = document.createElement("canvas"); c.className = "confetti"; document.body.appendChild(c);
+    const x = c.getContext("2d"), W = (c.width = innerWidth), H = (c.height = innerHeight);
+    const cols = [CFG.pal.gold, CFG.pal.night, "#c81e3a", "#ffffff", "#f7c04f"];
+    const ps = Array.from({ length: 140 }, () => ({ x: W / 2 + (Math.random() - 0.5) * 80, y: H * 0.35, vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 4, r: Math.random() * 6 + 4, c: cols[(Math.random() * cols.length) | 0], a: Math.random() * 6, s: (Math.random() - 0.5) * 0.3 }));
+    let f = 0;
+    (function loop() {
+      x.clearRect(0, 0, W, H);
+      ps.forEach((p) => { p.vy += 0.38; p.x += p.vx; p.y += p.vy; p.vx *= 0.99; p.a += p.s; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); });
+      if (++f < 110) requestAnimationFrame(loop); else c.remove();
+    })();
+  }
+
+  /* ================= router ================= */
+  const TABS = [
+    { id: "home", label: "בית", icon: "home" },
+    { id: "topics", label: "נושאים", icon: "book" },
+    { id: "practice", label: "תרגול", icon: "zap" },
+    { id: "exam", label: "מבחן דמה", icon: "exam" }
+  ];
+  const PARENT = { teacher: "home", cards: "practice", quiz: "practice", match: "practice", open: "practice", topic: "topics" };
+  let current = "home", cleanup = [];
+  function tabsHTML() { return TABS.map((t) => `<button class="tab" data-go="${t.id}"><span class="pill">${ic(t.icon)}</span><span>${t.label}</span></button>`).join(""); }
+  $("#tabs").innerHTML = tabsHTML(); $("#rail-tabs").innerHTML = tabsHTML(); $("#rail-logo").innerHTML = LOGO(36);
+  $$("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
+
+  const SCREENS = {};
+  function go(name, opts = {}, isBack = false) {
+    let [base, arg] = name.split("-");
+    if (base === "topic") opts.topic = arg && T[arg] ? arg : opts.topic || DATA.topics[0].id;
+    if (!SCREENS[base]) base = "home";
+    cleanup.forEach((f) => f()); cleanup = [];
+    closeSheet(); $$(".fbsheet").forEach((e) => e.remove());
+    current = base;
+    const tab = PARENT[base] || base;
+    $$("[data-go]").forEach((b) => b.setAttribute("aria-current", b.dataset.go === tab ? "page" : "false"));
+    const scr = $("#screen");
+    scr.className = "screen"; void scr.offsetWidth; scr.className = "screen enter" + (isBack ? " back" : "");
+    scr.innerHTML = "";
+    SCREENS[base](scr, opts);
+    const hash = base === "topic" ? "topic-" + opts.topic : base;
+    if (location.hash.slice(1) !== hash) { try { history.replaceState(null, "", "#" + hash); } catch (e) {} }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== current) go(h); });
+  const onScroll = () => { const tb = $(".topbar"); if (tb) tb.classList.toggle("scrolled", window.scrollY > 4); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  function topbar(title, backTo, right = "") {
+    return `<header class="topbar"><div class="inner">
+      ${backTo ? `<button class="iconbtn" data-back="${backTo}" aria-label="חזרה">${ic("back")}</button>` : ""}
+      <h1>${esc(title)}</h1>${right}</div></header>`;
+  }
+  function wireBack(root) { $$("[data-back]", root).forEach((b) => (b.onclick = () => go(b.dataset.back, {}, true))); }
+
+  /* ================= HOME ================= */
+  SCREENS.home = (root) => {
+    const pct = progress(), C = 2 * Math.PI * 56;
+    const nextT = DATA.topics.find((t) => !S.learned[t.id]) || DATA.topics[0];
+    const known = DATA.cards.filter((c) => S.known[c.id] === true).length;
+    const learned = DATA.topics.filter((t) => S.learned[t.id]).length;
+    const st = streak();
+    const hr = new Date().getHours();
+    const greet = hr < 12 ? "בוקר טוב" : hr < 18 ? "צהריים טובים" : "ערב טוב";
+    root.innerHTML = `
+      <section class="hero"><div class="inner">
+        <div class="topline">
+          <span class="hello">${greet}${S.name ? `, <b>${esc(S.name)}</b>` : ""}</span>
+          <button class="iconbtn" id="open-settings" aria-label="הגדרות">${ic("gear")}</button>
+        </div>
+        <div class="lightbox">
+          <div class="ring" role="img" aria-label="התקדמות ${pct} אחוז">
+            <svg viewBox="0 0 132 132"><circle class="track" cx="66" cy="66" r="56" fill="none" stroke-width="12"/>
+            <circle class="glow" cx="66" cy="66" r="56" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
+            <div class="label"><div><b class="num">${pct}%</b><small>מוכנות</small></div></div>
+          </div>
+          <div>
+            <h2>${pct >= 85 ? "אתה מוכן למבחן" : pct >= 40 ? "ממשיכים להתקדם" : "כל נושא מקרב אותך"}</h2>
+            <p>${pct >= 85 ? "עוד מבחן דמה אחד, וזהו." : "לומדים נושא, מתרגלים, והטבעת מתמלאת. ב-100% אתה מוכן."}</p>
+          </div>
+        </div>
+        <div class="herochips">
+          <span class="chip hot">${ic("calendar")}<span id="cd">${countdown()}</span></span>
+          ${st ? `<span class="chip">${ic("flame")}${st} ${st === 1 ? "יום" : "ימים"} ברצף</span>` : ""}
+          <span class="chip">${ic("book")}${learned}/${DATA.topics.length} נושאים</span>
+        </div>
+      </div></section>
+      <div class="inner stack" style="margin-top:18px">
+        <button class="card continue teach" id="go-teacher">
+          <span class="badge">${ic("mic")}</span>
+          <span class="t"><small>שיעור בקול, ואפשר לשאול שאלות</small><b>המורה מסביר את החומר</b></span>
+          ${ic("fwd")}
+        </button>
+        <button class="card continue" id="continue">
+          <span class="badge">${nextT.n}</span>
+          <span class="t"><small>${learned === DATA.topics.length ? "חזרה על נושא" : "הנושא הבא בדרך"}</small><b>${esc(nextT.title)}</b></span>
+          ${ic("fwd")}
+        </button>
+        <div class="section-h"><h2>תרגול</h2></div>
+        <div class="modes">
+          ${modeBtn("quick", "zap", "תרגול מהיר", "5 שאלות, 2 דקות")}
+          ${modeBtn("cards", "cards", "כרטיסיות", `${known} מתוך ${DATA.cards.length} ידועות`)}
+          ${modeBtn("quiz", "quiz", "חידון", S.best ? `שיא: ${S.best}%` : `${DATA.mcq.length} שאלות`)}
+          ${modeBtn("match", "link", "משחק התאמה", "מושג, הגדרה, תוצאה")}
+        </div>
+        <button class="card continue" data-mode="exam">
+          <span class="badge" style="background:var(--night);color:var(--gold)">${ic("exam")}</span>
+          <span class="t"><small>45 דקות, כמו במבחן האמיתי</small><b>מבחן דמה</b></span>${ic("fwd")}
+        </button>
+      </div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { const g = $(".ring .glow", root); if (g) g.style.strokeDashoffset = C * (1 - pct / 100); }));
+    $("#continue").onclick = () => go("topic-" + nextT.id);
+    $("#go-teacher").onclick = () => go("teacher", { topic: nextT.id });
+    $("#open-settings").onclick = settings;
+    $$("[data-mode]", root).forEach((b) => (b.onclick = () => b.dataset.mode === "quick" ? go("quiz", { quick: true }) : go(b.dataset.mode)));
+    const iv = setInterval(() => { const e = $("#cd"); if (e) e.textContent = countdown(); }, 60e3);
+    cleanup.push(() => clearInterval(iv));
+  };
+  const modeBtn = (id, icon, title, sub) => `<button class="mode" data-mode="${id}"><span class="ico">${ic(icon)}</span><b>${title}</b><small>${sub}</small></button>`;
+
+  /* ================= SETTINGS ================= */
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+  function settings() {
+    const standalone = window.matchMedia && matchMedia("(display-mode: standalone)").matches;
+    sheet(`
+      <h2>הגדרות</h2>
+      <label class="field">השם שלך<input id="set-name" value="${esc(S.name)}" maxlength="24" autocomplete="given-name"></label>
+      <div class="field">מראה
+        <div class="seg" role="group" aria-label="מראה">
+          ${[["auto", "לפי המכשיר"], ["light", "בהיר"], ["dark", "כהה"]].map(([v, l]) => `<button data-theme-set="${v}" aria-pressed="${S.theme === v}">${l}</button>`).join("")}
+        </div>
+      </div>
+      <div class="card" style="box-shadow:none;background:var(--paper)">
+        <b style="display:flex;gap:8px;align-items:center">${ic("download")} התקנה כאפליקציה</b>
+        ${standalone ? `<p class="muted" style="margin:.4rem 0 0">האפליקציה כבר מותקנת אצלך.</p>` :
+          deferredPrompt ? `<p class="muted" style="margin:.4rem 0 .8rem">מוסיף אייקון למסך הבית, ופותח במסך מלא גם בלי אינטרנט.</p><button class="btn gold block" id="do-install">התקן עכשיו</button>` :
+          `<ul class="muted" style="margin:.5rem 0 0;padding-inline-start:1.1rem;line-height:1.7">
+            <li><b>אייפון:</b> בספארי לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.</li>
+            <li><b>אנדרואיד:</b> בכרום פותחים את התפריט ⋮, ואז ״התקנת אפליקציה״.</li>
+            <li><b>מחשב:</b> בכרום או באדג׳ לוחצים על אייקון ההתקנה בשורת הכתובת.</li></ul>`}
+      </div>
+      <button class="btn ghost" id="reset">${ic("alert")} איפוס כל ההתקדמות</button>
+      <p class="muted" style="margin:0;font-size:.85rem">${CFG.sources} ההתקדמות נשמרת רק במכשיר הזה.</p>
+      <button class="btn block" id="close-set">סיום</button>`, (sh) => {
+      $("#set-name", sh).oninput = (e) => { S.name = e.target.value.trim(); save(); };
+      $$("[data-theme-set]", sh).forEach((b) => (b.onclick = () => { S.theme = b.dataset.themeSet; save(); applyTheme(); $$("[data-theme-set]", sh).forEach((x) => x.setAttribute("aria-pressed", x === b)); }));
+      const inst = $("#do-install", sh);
+      if (inst) inst.onclick = async () => { deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (e) {} deferredPrompt = null; closeSheet(); };
+      $("#reset", sh).onclick = () => confirmSheet("לאפס את כל ההתקדמות?", "הכרטיסיות, הנושאים, הטיוטות והשיא יימחקו מהמכשיר הזה. אי אפשר לבטל את זה.", "איפוס", () => {
+        Object.assign(S, { known: {}, learned: {}, drafts: {}, checks: {}, best: 0, days: [], quizzes: 0 }); save(); go("home"); toast("ההתקדמות אופסה");
+      });
+      $("#close-set", sh).onclick = () => { closeSheet(); if (current === "home") go("home"); };
+    });
+  }
+
+  /* ================= TOPICS ================= */
+  SCREENS.topics = (root) => {
+    root.innerHTML = `<div class="inner"><div class="bigtitle"><h1>הדרך למבחן</h1><p>${DATA.topics.length} נושאים, לפי הסדר של החומר למבחן</p></div>
+      <div class="path">${DATA.topics.map((t) => {
+        const cs = DATA.cards.filter((c) => c.t === t.id), k = cs.filter((c) => S.known[c.id] === true).length;
+        return `<button class="node${S.learned[t.id] ? " done" : ""}" data-t="${t.id}">
+          <span class="dot">${S.learned[t.id] ? ic("check") : t.n}</span>
+          <span class="t"><b>${esc(t.title)}</b><small>${esc(t.pages)}${t.id === "imp" ? ' <span class="flag">לבדוק עם המורה אם במבחן</span>' : ""}</small></span>
+          <span class="mini"><span class="bar"><span style="--w:${cs.length ? (k / cs.length) * 100 : 0}%"></span></span></span>
+        </button>`;
+      }).join("")}</div></div>`;
+    $$(".node", root).forEach((b) => (b.onclick = () => go("topic-" + b.dataset.t)));
+  };
+
+  SCREENS.topic = (root, o) => {
+    const t = T[o.topic] || DATA.topics[0];
+    S.lastTopic = t.id; save();
+    const idx = DATA.topics.indexOf(t), next = DATA.topics[idx + 1];
+    root.innerHTML = topbar(t.short, "topics") + `<div class="inner stack">
+      <div style="padding:4px 2px 0"><span class="chip">${esc(t.pages)}</span><h2 class="disp" style="font-size:1.75rem;margin-top:10px">${esc(t.title)}</h2></div>
+      <button class="card continue teach" id="t-teach"><span class="badge">${ic("mic")}</span><span class="t"><small>שיעור בקול על הנושא הזה</small><b>המורה מסביר</b></span>${ic("fwd")}</button>
+      <article class="card prose">${t.body}</article>
+      <div class="btnrow">
+        <button class="btn ghost" id="t-cards">${ic("cards")} כרטיסיות</button>
+        <button class="btn" id="t-quiz">${ic("quiz")} חידון על הנושא</button>
+      </div>
+      ${next ? `<button class="card continue" id="t-next"><span class="badge">${next.n}</span><span class="t"><small>הנושא הבא</small><b>${esc(next.title)}</b></span>${ic("fwd")}</button>` : ""}
+      <div class="learnedbar"><button class="toggle" id="t-learned" aria-pressed="${!!S.learned[t.id]}"><span class="box">${ic("check")}</span><span>${S.learned[t.id] ? "למדתי את הנושא" : "סמן שלמדתי את הנושא"}</span></button></div>
+    </div>`;
+    wireBack(root);
+    $("#t-cards").onclick = () => go("cards", { topic: t.id });
+    $("#t-teach").onclick = () => go("teacher", { topic: t.id });
+    $("#t-quiz").onclick = () => go("quiz", { topic: t.id, autostart: true });
+    if (next) $("#t-next").onclick = () => go("topic-" + next.id);
+    $("#t-learned").onclick = (e) => {
+      const b = e.currentTarget, v = !S.learned[t.id]; S.learned[t.id] = v; studied();
+      b.setAttribute("aria-pressed", v); b.lastElementChild.textContent = v ? "למדתי את הנושא" : "סמן שלמדתי את הנושא";
+      if (v) { buzz(15); toast("המוכנות שלך עלתה ל-" + progress() + "%"); }
+    };
+  };
+
+  /* ================= PRACTICE HUB ================= */
+  SCREENS.practice = (root) => {
+    const known = DATA.cards.filter((c) => S.known[c.id] === true).length;
+    const openDone = DATA.open.filter((o) => (S.checks[o.id] || []).some(Boolean)).length;
+    root.innerHTML = `<div class="inner"><div class="bigtitle"><h1>תרגול</h1><p>בחר איך לתרגל. הכול נשמר במכשיר.</p></div>
+      <div class="stack">
+        <div class="modes">
+          ${modeBtn("quick", "zap", "תרגול מהיר", "5 שאלות אקראיות")}
+          ${modeBtn("cards", "cards", "כרטיסיות", `${known}/${DATA.cards.length} ידועות · החלקה`)}
+          ${modeBtn("quiz", "quiz", "חידון אמריקאי", `${DATA.mcq.length} שאלות עם הסברים`)}
+          ${modeBtn("match", "link", "משחק התאמה", `${DATA.match.length} משחקים`)}
+        </div>
+        <button class="card continue" data-mode="open"><span class="badge">${ic("pen")}</span><span class="t"><small>${openDone}/${DATA.open.length} נבדקו · תשובות לדוגמה</small><b>שאלות פתוחות</b></span>${ic("fwd")}</button>
+        <div class="card"><b>איך כותבים תשובה פתוחה לציון מלא</b>
+          <ul class="list" style="margin-top:6px">
+            ${CFG.tips.map(t=>`<li><span>${t}</span></li>`).join("")}
+          </ul></div>
+      </div></div>`;
+    $$("[data-mode]", root).forEach((b) => (b.onclick = () => b.dataset.mode === "quick" ? go("quiz", { quick: true }) : go(b.dataset.mode)));
+  };
+
+  const topicSeg = (sel, id) => `<div class="seg" role="group" aria-label="נושא" id="${id}"><button data-v="all" aria-pressed="${sel === "all"}">הכול</button>${DATA.topics.map((t) => `<button data-v="${t.id}" aria-pressed="${sel === t.id}">${esc(t.short)}</button>`).join("")}</div>`;
+  function wireSeg(el, cb) { $$("button", el).forEach((b) => (b.onclick = () => { $$("button", el).forEach((x) => x.setAttribute("aria-pressed", x === b)); cb(b.dataset.v); })); const on = $('[aria-pressed="true"]', el); on && on.scrollIntoView({ inline: "center", block: "nearest" }); }
+
+  /* ================= FLASHCARDS ================= */
+  SCREENS.cards = (root, o) => {
+    let topic = o.topic || "all", weak = false, deck = [], i = 0;
+    root.innerHTML = topbar("כרטיסיות", PARENT.cards, `<button class="iconbtn" id="c-shuf" aria-label="ערבב">${ic("shuffle")}</button>`) +
+      `<div class="inner stack">${topicSeg(topic, "c-seg")}
+       <button class="toggle" id="c-weak" aria-pressed="false" style="padding:0 2px"><span class="box">${ic("check")}</span><span>רק מה שעוד לא ידעתי</span></button>
+       <div id="c-stage"></div></div>`;
+    wireBack(root);
+    const build = (mix) => { deck = DATA.cards.filter((c) => (topic === "all" || c.t === topic) && (!weak || S.known[c.id] !== true)); if (mix) deck = shuffle(deck); i = 0; draw(); };
+    const draw = () => {
+      const st = $("#c-stage");
+      if (!deck.length) { st.innerHTML = `<div class="card empty"><span class="ico">${ic("star")}</span><b>${weak ? "ידעת את כל הכרטיסיות כאן" : "אין כרטיסיות בנושא הזה"}</b><span class="muted">${weak ? "בחר נושא אחר, או בטל את הסינון." : "בחר נושא אחר."}</span></div>`; return; }
+      if (i >= deck.length) {
+        const k = deck.filter((c) => S.known[c.id] === true).length;
+        if (k === deck.length) confetti();
+        st.innerHTML = `<div class="card result"><div class="score num">${k}/${deck.length}</div><p>כרטיסיות שידעת בסיבוב הזה</p>
+          <div class="btnrow"><button class="btn gold" id="c-again">סיבוב על מה שלא ידעתי</button><button class="btn ghost" id="c-all">שוב הכול</button></div></div>`;
+        $("#c-again").onclick = () => { weak = true; $("#c-weak").setAttribute("aria-pressed", "true"); build(true); };
+        $("#c-all").onclick = () => { weak = false; $("#c-weak").setAttribute("aria-pressed", "false"); build(true); };
+        return;
+      }
+      const c = deck[i];
+      st.innerHTML = `
+        <div class="deckmeta"><span>${esc(T[c.t].short)}</span><span class="num">${i + 1} / ${deck.length}</span></div>
+        <div class="bar" style="margin-bottom:14px"><span style="--w:${(i / deck.length) * 100}%"></span></div>
+        <div class="flash" id="c-card" tabindex="0" role="button" aria-label="כרטיסייה. לחץ כדי להפוך">
+          <div class="drag"><div class="inner3d">
+            <div class="face front"><span class="tag">שאלה</span><span class="q">${esc(c.q)}</span><span class="tap">${ic("flip")} הקש כדי לראות תשובה</span></div>
+            <div class="face back"><span class="tag">תשובה</span><span>${esc(c.a)}</span></div>
+          </div><span class="stamp yes">ידעתי</span><span class="stamp no">עוד לא</span></div>
+        </div>
+        <div class="btnrow" style="margin-top:16px"><button class="btn good" id="c-yes">${ic("check")} ידעתי</button><button class="btn bad" id="c-no">${ic("x")} עוד לא</button></div>
+        <p class="swipehint">אפשר גם להחליק: ימינה = ידעתי, שמאלה = עוד לא</p>`;
+      const card = $("#c-card"), drag = $(".drag", card), sy = $(".stamp.yes", card), sn = $(".stamp.no", card);
+      let sx = null, dx = 0, moved = false;
+      card.addEventListener("pointerdown", (e) => { sx = e.clientX; dx = 0; moved = false; card.classList.add("dragging"); card.setPointerCapture(e.pointerId); });
+      card.addEventListener("pointermove", (e) => { if (sx === null) return; dx = e.clientX - sx; if (Math.abs(dx) > 6) moved = true; drag.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`; sy.style.opacity = Math.max(0, dx / 110); sn.style.opacity = Math.max(0, -dx / 110); });
+      const end = () => {
+        if (sx === null) return; card.classList.remove("dragging"); sx = null;
+        if (Math.abs(dx) > 100) { drag.style.transform = `translateX(${dx > 0 ? 600 : -600}px) rotate(${dx / 10}deg)`; setTimeout(() => mark(dx > 0), 180); }
+        else { drag.style.transform = ""; sy.style.opacity = sn.style.opacity = 0; if (!moved) card.classList.toggle("flipped"); }
+      };
+      card.addEventListener("pointerup", end); card.addEventListener("pointercancel", end);
+      card.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); card.classList.toggle("flipped"); } });
+      $("#c-yes").onclick = () => mark(true); $("#c-no").onclick = () => mark(false);
+    };
+    const mark = (k) => { S.known[deck[i].id] = k; studied(); buzz(k ? 12 : [8, 40, 8]); i++; draw(); };
+    const key = (e) => { if (e.target.matches("input,textarea")) return; if (e.key === "1") $("#c-yes") && $("#c-yes").click(); if (e.key === "2") $("#c-no") && $("#c-no").click(); };
+    document.addEventListener("keydown", key); cleanup.push(() => document.removeEventListener("keydown", key));
+    wireSeg($("#c-seg"), (v) => { topic = v; build(false); });
+    $("#c-weak").onclick = (e) => { weak = !weak; e.currentTarget.setAttribute("aria-pressed", weak); build(false); };
+    $("#c-shuf").onclick = () => { build(true); toast("הכרטיסיות עורבבו"); };
+    build(false);
+  };
+
+  /* ================= QUIZ ================= */
+  SCREENS.quiz = (root, o) => {
+    let topic = o.topic || "all", n = 10;
+    const setup = () => {
+      root.innerHTML = topbar("חידון", PARENT.quiz) + `<div class="inner stack">
+        <div class="card stack">
+          <div><b>על מה?</b></div>${topicSeg(topic, "q-seg")}
+          <div><b>כמה שאלות?</b></div>
+          <div class="seg" id="q-n" role="group" aria-label="מספר שאלות">${[[10, "10"], [20, "20"], [999, "כולן"]].map(([v, l]) => `<button data-v="${v}" aria-pressed="${n === v}">${l}</button>`).join("")}</div>
+          <button class="btn gold block" id="q-start">${ic("play")} התחל חידון</button>
+        </div>
+        <p class="muted" style="text-align:center;margin:0">שיא אישי: <b class="num">${S.best ? S.best + "%" : "עוד אין"}</b></p></div>`;
+      wireBack(root);
+      wireSeg($("#q-seg"), (v) => (topic = v));
+      wireSeg($("#q-n"), (v) => (n = +v));
+      $("#q-start").onclick = () => run(shuffle(DATA.mcq.filter((q) => topic === "all" || q.t === topic)).slice(0, n));
+    };
+    const run = (qs, label) => {
+      let i = 0, score = 0, st = 0, maxSt = 0; const wrong = [];
+      const draw = () => {
+        $$(".fbsheet").forEach((e) => e.remove());
+        if (i >= qs.length) return finish();
+        const q = qs[i], opts = shuffle(q.o.map((t, k) => ({ t, ok: k === 0 })));
+        root.innerHTML = topbar(label || "חידון", PARENT.quiz) + `<div class="inner">
+          <div class="qhead"><div class="bar"><span style="--w:${(i / qs.length) * 100}%"></span></div>
+            <span class="streak" title="רצף תשובות נכונות">${ic("flame")}<span class="num">${st}</span></span></div>
+          <div class="qtopic">${esc(T[q.t].short)} · שאלה ${i + 1} מתוך ${qs.length}</div>
+          <h2 class="qtext">${esc(q.q)}</h2>
+          <div class="opts">${opts.map((x, k) => `<button class="opt" data-k="${k}"><span class="k">${"אבגד"[k]}</span><span>${esc(x.t)}</span></button>`).join("")}</div>
+          <div style="height:180px"></div></div>`;
+        wireBack(root);
+        $$(".opt", root).forEach((b) => (b.onclick = () => {
+          const pick = opts[+b.dataset.k];
+          $$(".opt", root).forEach((x) => { x.disabled = true; if (opts[+x.dataset.k].ok) x.classList.add("right"); });
+          if (pick.ok) { score++; st++; maxSt = Math.max(maxSt, st); buzz(15); } else { b.classList.add("wrong"); wrong.push(q); st = 0; buzz([10, 60, 10]); }
+          $(".streak .num", root).textContent = st;
+          const fb = document.createElement("div");
+          fb.className = "fbsheet " + (pick.ok ? "good" : "bad");
+          fb.innerHTML = `<div class="in"><h3>${ic(pick.ok ? "check" : "x")}${pick.ok ? (st >= 3 ? `נכון! רצף של ${st}` : "נכון!") : "לא נכון"}</h3>
+            ${pick.ok ? "" : `<p><b>התשובה הנכונה:</b> ${esc(q.o[0])}</p>`}<p>${esc(q.e)}</p>
+            <button class="btn ${pick.ok ? "good" : "bad"} block" id="q-next">${i + 1 < qs.length ? "המשך" : "לתוצאות"}</button></div>`;
+          document.body.appendChild(fb);
+          $("#q-next").onclick = () => { i++; draw(); window.scrollTo(0, 0); };
+          $("#q-next").focus();
+        }));
+      };
+      const finish = () => {
+        const pct = Math.round((score / qs.length) * 100);
+        S.quizzes++; if (qs.length >= 10 && pct > S.best) S.best = pct; studied();
+        const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+        if (stars === 3) confetti();
+        root.innerHTML = topbar("תוצאה", PARENT.quiz) + `<div class="inner stack">
+          <div class="card result">
+            <div class="stars">${[1, 2, 3].map((k) => `<svg class="i ${k <= stars ? "on" : ""}" viewBox="0 0 24 24">${P.star}</svg>`).join("")}</div>
+            <div class="score num">${pct}%</div>
+            <p>${score} נכונות מתוך ${qs.length}${maxSt >= 3 ? ` · רצף הכי ארוך: ${maxSt}` : ""}</p>
+            <p class="muted">${pct >= 90 ? "מצוין. החומר הזה אצלך." : pct >= 70 ? "טוב מאוד. עבור על הטעויות למטה." : "כדאי לחזור לסיכום של הנושאים שבהם טעית."}</p>
+            <div class="btnrow">${wrong.length ? `<button class="btn gold" id="q-retry">תרגל את ${wrong.length} הטעויות</button>` : ""}<button class="btn ghost" id="q-new">חידון חדש</button></div>
+          </div>
+          ${wrong.length ? `<div class="card"><b>מה לחזור עליו</b><ul class="review" style="margin-top:10px">${wrong.map((q) => `<li><b>${esc(q.q)}</b><div class="ans">${ic("check")}<span>${esc(q.o[0])}</span></div><small class="muted">${esc(q.e)}</small></li>`).join("")}</ul></div>` : ""}</div>`;
+        wireBack(root);
+        if (wrong.length) $("#q-retry").onclick = () => run(shuffle(wrong), "חזרה על טעויות");
+        $("#q-new").onclick = setup;
+      };
+      draw();
+    };
+    cleanup.push(() => $$(".fbsheet").forEach((e) => e.remove()));
+    if (o.quick) run(shuffle(DATA.mcq.filter((q) => !(CFG.skip||[]).includes(q.t))).slice(0, 5), "תרגול מהיר");
+    else if (o.autostart) run(shuffle(DATA.mcq.filter((q) => q.t === topic)), "חידון: " + T[topic].short);
+    else setup();
+  };
+
+  /* ================= MATCH ================= */
+  SCREENS.match = (root) => {
+    let set = DATA.match[0];
+    const start = () => {
+      const pairs = set.pairs.map((p, k) => ({ k, a: p[0], b: p[1] }));
+      const L = shuffle(pairs), R = shuffle(pairs); let sel = null, done = 0, miss = 0; const t0 = Date.now();
+      root.innerHTML = topbar("משחק התאמה", PARENT.match, `<button class="iconbtn" id="m-re" aria-label="התחל מחדש">${ic("flip")}</button>`) + `<div class="inner stack">
+        <div class="seg" id="m-seg" role="group" aria-label="בחירת משחק">${DATA.match.map((m) => `<button data-v="${m.id}" aria-pressed="${m.id === set.id}">${esc(m.name)}</button>`).join("")}</div>
+        <div class="deckmeta"><span>לחץ על פריט, ואז על ההתאמה שלו</span><span>טעויות: <b class="num" id="m-miss">0</b></span></div>
+        <div class="match"><div class="col">${L.map((p) => `<button class="tile a" data-s="a" data-k="${p.k}">${esc(p.a)}</button>`).join("")}</div>
+        <div class="col">${R.map((p) => `<button class="tile" data-s="b" data-k="${p.k}">${esc(p.b)}</button>`).join("")}</div></div>
+        <div id="m-done"></div></div>`;
+      wireBack(root);
+      wireSeg($("#m-seg"), (v) => { set = DATA.match.find((m) => m.id === v); start(); });
+      $("#m-re").onclick = start;
+      $$(".tile", root).forEach((b) => (b.onclick = () => {
+        if (b.classList.contains("ok")) return;
+        if (!sel || sel.dataset.s === b.dataset.s) { if (sel) sel.classList.remove("sel"); sel = b; b.classList.add("sel"); return; }
+        if (sel.dataset.k === b.dataset.k) {
+          [sel, b].forEach((x) => { x.classList.remove("sel"); x.classList.add("ok"); x.disabled = true; }); done++; buzz(12);
+          if (done === pairs.length) {
+            studied(); const sec = Math.round((Date.now() - t0) / 1000); if (miss === 0) confetti();
+            $("#m-done").innerHTML = `<div class="card result"><div class="score num">${sec}<small style="font-size:1.2rem"> שניות</small></div><p>${pairs.length} התאמות${miss ? ` עם ${miss} טעויות` : " בלי אף טעות"}</p><button class="btn gold" id="m-again">עוד סיבוב</button></div>`;
+            $("#m-again").onclick = start; $("#m-done").scrollIntoView({ behavior: reduce() ? "auto" : "smooth" });
+          }
+        } else {
+          miss++; $("#m-miss").textContent = miss; buzz([10, 60, 10]);
+          const a = sel; [a, b].forEach((x) => x.classList.add("no")); setTimeout(() => [a, b].forEach((x) => x.classList.remove("no", "sel")), 450);
+        }
+        sel = null;
+      }));
+    };
+    start();
+  };
+
+  /* ================= OPEN QUESTIONS ================= */
+  function openItem(q, i, o = {}) {
+    const ch = o.exam ? [] : S.checks[q.id] || [];
+    const done = ch.filter(Boolean).length >= Math.ceil(q.p.length * 0.6);
+    return `<details class="card oq${done ? " done" : ""}" data-id="${q.id}" ${o.open ? "open" : ""}>
+      <summary><span class="n">${o.exam ? i : done ? ic("check") : i}</span><b>${esc(q.q)}</b>${o.exam ? "" : ic("chev", "chev")}</summary>
+      <div class="body">
+        <label class="sr" for="ta-${o.exam ? "x" : ""}${q.id}">התשובה שלך</label>
+        <textarea id="ta-${o.exam ? "x" : ""}${q.id}" placeholder="כתוב כאן תשובה כמו במבחן. אחר כך השווה לתשובה לדוגמה.">${o.exam ? "" : esc(S.drafts[q.id] || "")}</textarea>
+        ${o.exam ? "" : `<button class="btn ghost reveal">הצג מה צריך להופיע</button>`}
+        <div class="answer" ${o.exam ? "hidden" : "hidden"}>
+          <p class="muted" style="margin:0 0 8px">סמן כל נקודה שכתבת:</p>
+          <ul class="points">${q.p.map((p, k) => `<li><button class="pt" data-k="${k}" aria-pressed="${!!ch[k]}"><span class="box">${ic("check")}</span><span>${esc(p)}</span></button></li>`).join("")}</ul>
+          <p class="muted pscore" style="margin:8px 0">כיסית <b class="num">${ch.filter(Boolean).length}</b> מתוך ${q.p.length}</p>
+          <div class="model"><h4>תשובה לדוגמה</h4>${esc(q.m)}</div>
+        </div>
+      </div></details>`;
+  }
+  function wireOpen(root, persist, onChange) {
+    $$(".oq", root).forEach((card) => {
+      const id = card.dataset.id, ta = $("textarea", card), ans = $(".answer", card), rv = $(".reveal", card);
+      if (rv) rv.onclick = () => { ans.hidden = !ans.hidden; rv.textContent = ans.hidden ? "הצג מה צריך להופיע" : "הסתר"; };
+      if (persist) ta.addEventListener("input", () => { S.drafts[id] = ta.value; save(); });
+      $$(".pt", card).forEach((b) => (b.onclick = () => {
+        b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+        const v = $$(".pt", card).map((x) => x.getAttribute("aria-pressed") === "true");
+        $(".pscore b", card).textContent = v.filter(Boolean).length;
+        if (persist) { S.checks[id] = v; studied(); }
+        onChange && onChange();
+      }));
+    });
+  }
+  SCREENS.open = (root) => {
+    let topic = "all";
+    const draw = () => {
+      const list = DATA.open.filter((q) => topic === "all" || q.t === topic);
+      root.innerHTML = topbar("שאלות פתוחות", PARENT.open) + `<div class="inner stack">${topicSeg(topic, "o-seg")}
+        <p class="muted" style="margin:0">${list.length} שאלות. מה שכותבים נשמר אוטומטית.</p>
+        ${list.map((q, i) => openItem(q, i + 1)).join("")}</div>`;
+      wireBack(root); wireSeg($("#o-seg"), (v) => { topic = v; draw(); }); wireOpen(root, true);
+    };
+    draw();
+  };
+
+  /* ================= MOCK EXAM ================= */
+  let examTimer = null;
+  SCREENS.exam = (root) => {
+    root.innerHTML = `<div class="inner"><div class="bigtitle"><h1>מבחן דמה</h1><p>כמו ביום ראשון: עונים על הכול, ומגישים בסוף</p></div>
+      <div class="card stack">
+        <ul class="list">
+          <li><span>חלק א׳: 12 שאלות אמריקאיות</span><b class="num">60 נק׳</b></li>
+          <li><span>חלק ב׳: 3 שאלות פתוחות מנושאים שונים</span><b class="num">40 נק׳</b></li>
+          <li><span>זמן</span><b class="num">45 דק׳</b></li>
+        </ul>
+        <button class="toggle" id="e-tm" aria-pressed="true" style="padding:0"><span class="box">${ic("check")}</span><span>עם שעון</span></button>
+        <button class="btn gold block" id="e-start">${ic("play")} התחל מבחן</button>
+      </div>
+      ${CFG.examNote?`<p class="muted" style="font-size:.88rem;margin-top:12px">${CFG.examNote}</p>`:""}</div>`;
+    let timed = true;
+    $("#e-tm").onclick = (e) => { timed = !timed; e.currentTarget.setAttribute("aria-pressed", timed); };
+    $("#e-start").onclick = () => runExam(root, timed);
+  };
+  function runExam(root, timed) {
+    const mc = shuffle(DATA.mcq.filter((q) => !(CFG.skip||[]).includes(q.t))).slice(0, 12).map((q) => ({ q, opts: shuffle(q.o.map((t, k) => ({ t, ok: k === 0 }))) }));
+    const oq = []; const seen = new Set();
+    for (const q of shuffle(DATA.open.filter((q) => !(CFG.skip||[]).includes(q.t)))) { if (!seen.has(q.t)) { seen.add(q.t); oq.push(q); } if (oq.length === 3) break; }
+    root.innerHTML = topbar("מבחן דמה", "exam") + `<div class="inner stack">
+      <div class="examhead"><span>${CFG.subjectLine}</span>${timed ? `<span class="clock" id="e-clock">${ic("clock")}<span class="num">45:00</span></span>` : ""}</div>
+      <div class="card"><h2 style="font-size:1.1rem;margin-bottom:12px">חלק א׳ · אמריקאיות (5 נק׳ לשאלה)</h2>
+        <div class="stack">${mc.map((x, i) => `<div class="emc" data-i="${i}"><div class="q">${i + 1}. ${esc(x.q.q)}</div>${x.opts.map((o, k) => `<label class="radio"><input type="radio" name="e${i}" value="${k}"><span>${esc(o.t)}</span></label>`).join("")}<div class="efb" hidden></div></div>`).join("")}</div></div>
+      <h2 style="font-size:1.1rem;margin:8px 2px 0">חלק ב׳ · פתוחות (כ-13 נק׳ לשאלה)</h2>
+      <div id="e-open" class="stack">${oq.map((q, i) => openItem(q, i + 1, { exam: true, open: true })).join("")}</div>
+      <button class="btn gold block" id="e-submit">הגש מבחן</button>
+      <div id="e-result"></div></div>`;
+    $("[data-back]", root).onclick = () => confirmSheet("לצאת מהמבחן?", "התשובות שכתבת במבחן הזה לא יישמרו.", "יציאה", () => go("exam", {}, true));
+    let submitted = false;
+    if (timed) {
+      const end = Date.now() + 45 * 60e3;
+      examTimer = setInterval(() => {
+        const left = Math.max(0, end - Date.now()), m = Math.floor(left / 6e4), s = Math.floor((left % 6e4) / 1e3);
+        const c = $("#e-clock"); if (c) { c.lastElementChild.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; c.classList.toggle("low", left < 5 * 60e3); }
+        if (left <= 0) { toast("הזמן נגמר. המבחן הוגש."); submit(); }
+      }, 1000);
+      cleanup.push(() => { clearInterval(examTimer); examTimer = null; });
+    }
+    const submit = () => {
+      if (submitted) return; submitted = true; clearInterval(examTimer);
+      let right = 0;
+      mc.forEach((x, i) => {
+        const pick = $(`input[name=e${i}]:checked`), k = pick ? +pick.value : -1, ok = k >= 0 && x.opts[k].ok;
+        if (ok) right++;
+        $$(`input[name=e${i}]`).forEach((r) => { r.disabled = true; const l = r.parentElement; if (x.opts[+r.value].ok) l.classList.add("right"); else if (+r.value === k) l.classList.add("wrong"); });
+        const fb = $(`.emc[data-i="${i}"] .efb`); fb.hidden = false;
+        fb.innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "נכון" : k < 0 ? "לא ענית" : "לא נכון"}</b> · ${esc(x.q.e)}`;
+      });
+      $$("#e-open .answer").forEach((a) => (a.hidden = false));
+      $$("#e-open textarea").forEach((t) => (t.readOnly = true));
+      $("#e-submit").hidden = true;
+      const calc = () => {
+        let op = 0; $$("#e-open .oq").forEach((c) => { const b = $$(".pt", c); op += (b.filter((x) => x.getAttribute("aria-pressed") === "true").length / b.length) * (40 / 3); });
+        const total = Math.round(right * 5 + op);
+        $("#e-result").innerHTML = `<div class="card result"><p class="muted" style="margin:0">ציון משוער</p><div class="score num">${total}</div>
+          <p>אמריקאיות: <b class="num">${right}/12</b> (${right * 5} נק׳) · פתוחות: <b class="num">${Math.round(op)}</b>/40</p>
+          <p class="muted">בשאלות הפתוחות למעלה, סמן בכנות רק נקודות שבאמת כתבת. הציון מתעדכן מיד.</p>
+          <button class="btn gold" id="e-again">מבחן חדש</button></div>`;
+        $("#e-again").onclick = () => go("exam");
+        return total;
+      };
+      wireOpen($("#e-open"), false, calc);
+      calc(); studied();
+      $("#e-result").scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "start" });
+    };
+    $("#e-submit").onclick = () => {
+      const missing = mc.filter((_, i) => !$(`input[name=e${i}]:checked`)).length;
+      if (missing) confirmSheet("להגיש את המבחן?", `יש ${missing} שאלות אמריקאיות בלי תשובה.`, "הגש בכל זאת", submit); else submit();
+    };
+  }
+
+  /* ================= onboarding ================= */
+  function onboard() {
+    const el = document.createElement("div"); el.className = "onboard"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+    el.innerHTML = `<div class="in">
+      <div class="logo">${LOGO(96)}</div>
+      <h1>${CFG.title}</h1>
+      <p>${CFG.tagline}</p>
+      <input id="ob-name" placeholder="איך קוראים לך?" maxlength="24" autocomplete="given-name" aria-label="השם שלך">
+      <button class="btn gold block" id="ob-go">יאללה, מתחילים</button>
+      <button class="skip" id="ob-skip">דלג</button></div>`;
+    document.body.appendChild(el);
+    const done = () => { S.name = $("#ob-name").value.trim(); S.onboarded = true; save(); el.remove(); go("home"); };
+    $("#ob-go").onclick = done; $("#ob-skip").onclick = done;
+    $("#ob-name").addEventListener("keydown", (e) => { if (e.key === "Enter") done(); });
+  }
+
+  /* ================= TEACHER (voice lessons + questions) ================= */
+  const LES = DATA.lessons || {};
+  const TLANG = CFG.tlang || "he";
+  const cap = { tts: null, sample: null, dict: null };
+  let capChanged = () => {};
+  let dictTarget = null; // {onPartial, onFinal, onState}
+  if (window.claude && typeof window.claude.use === "function") {
+    [["tts", "tts"], ["sample", "sample"], ["dictation", "dict"]].forEach(([n, k]) => {
+      try {
+        window.claude.use(n).then((v) => {
+          if (!v) return;
+          cap[k] = v;
+          if (k === "dict") {
+            try {
+              v.onPartial((e) => dictTarget && dictTarget.onPartial(e.text));
+              v.onFinal((e) => dictTarget && dictTarget.onFinal(e.text));
+              v.onState((e) => dictTarget && dictTarget.onState(e.state));
+            } catch (e) {}
+          }
+          capChanged();
+        }).catch(() => {});
+      } catch (e) {}
+    });
+  }
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const clean = (s) => String(s || "").replace(/[⁦-⁩]/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const plain = (html) => { const d = document.createElement("div"); d.innerHTML = html; return clean(d.textContent); };
+
+  /* ---- voice: Claude voice inside Claude, the device's voice elsewhere ---- */
+  const V = {
+    rate: S.trate || 1,
+    muted: !!S.tmute,
+    claudeOk: true,
+    voices: [],
+    load() { try { this.voices = speechSynthesis.getVoices() || []; } catch (e) { this.voices = []; } },
+    pick(lang) {
+      if (!this.voices.length) this.load();
+      const pre = lang === "en" ? ["en"] : ["he", "iw"];
+      const list = this.voices.filter((v) => pre.some((p) => (v.lang || "").toLowerCase().startsWith(p)));
+      return list.find((v) => /natural|online|neural/i.test(v.name)) || list.find((v) => /google/i.test(v.name)) || list[0] || null;
+    },
+    canSpeak(lang) { return !!(cap.tts && this.claudeOk) || ("speechSynthesis" in window && !!this.pick(lang)); },
+    async speak(text, lang) {
+      text = clean(text);
+      if (this.muted || !text) return;
+      if (cap.tts && this.claudeOk) {
+        try { await cap.tts.speak(text.slice(0, 2000), { language: lang === "en" ? "en" : "he", rate: this.rate }); return; }
+        catch (e) {
+          const c = (e && e.code) || "";
+          if (/stop|interrupt|cancel/.test(c)) throw { code: "stopped" };
+          if (c === "not_granted") cap.tts = null; else if (c !== "rate_limited" && c !== "busy") this.claudeOk = false;
+        }
+      }
+      if (!("speechSynthesis" in window)) return;
+      const v = this.pick(lang);
+      if (!v) return;
+      const parts = text.match(/[^.!?\n]+[.!?]*/g) || [text];
+      for (const p of parts) {
+        await new Promise((res, rej) => {
+          const u = new SpeechSynthesisUtterance(p.trim());
+          u.voice = v; u.lang = v.lang; u.rate = this.rate;
+          u.onend = res;
+          u.onerror = (ev) => (ev.error === "interrupted" || ev.error === "canceled" ? rej({ code: "stopped" }) : res());
+          speechSynthesis.speak(u);
+        });
+      }
+    },
+    stop() { try { cap.tts && cap.tts.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} }
+  };
+  try { V.load(); speechSynthesis.addEventListener("voiceschanged", () => { V.load(); capChanged(); }); } catch (e) {}
+
+  /* ---- lesson lines ---- */
+  function normLine(l) {
+    if (typeof l === "string") return { show: l, say: l };
+    const o = Object.assign({}, l);
+    o.show = o.show || o.say || o.q || "";
+    o.say = o.say || o.q || o.show;
+    return o;
+  }
+  function autoLesson(t) {
+    const d = document.createElement("div"); d.innerHTML = t.body;
+    const lines = [`בוא נלמד על ${t.title}.`];
+    $$("p, li, dt, .key", d).forEach((e) => { const s = clean(e.textContent); if (s.length > 12 && s.length < 400) lines.push(s); });
+    DATA.mcq.filter((q) => q.t === t.id).slice(0, 2).forEach((q) => lines.push({ q: clean(q.q), a: clean(q.o[0]) + ". " + clean(q.e || "") }));
+    return lines;
+  }
+  const lessonFor = (id) => (LES[id] && LES[id].length ? LES[id] : autoLesson(T[id])).map(normLine);
+
+  /* ---- answers from the material, when Claude is not here ---- */
+  const STOP = new Set("של את על עם זה זו מה מי איך למה מתי כמה אני אתה הוא היא אם או גם כי לא כן יש אין כל עוד רק אבל אז הם הן אנחנו שלי שלך לי לך בין עד אחרי לפני היה היו הזה הזאת תסביר תסבירי תגיד תגידי אפשר צריך מסביר הסבר בבקשה רוצה יודע עושה עושים עושות אומר אומרת פירוש פירושו משמעות זאת מתכוונים בעצם ההבדל הבדל דוגמה דוגמא the a an is are to of in and or what how why do does it".split(" "));
+  const tok = (s) => (clean(s).toLowerCase().match(/[a-z0-9_]+|[א-ת]+/g) || [])
+    .map((w) => (/[א-ת]/.test(w) && w.length > 4 ? w.replace(/^[והבלמשכ]{1,2}/, "") : w))
+    .filter((w) => w.length > 1 && !STOP.has(w));
+  let CORPUS = null;
+  function corpus() {
+    if (CORPUS) return CORPUS;
+    const items = [];
+    DATA.topics.forEach((t) => {
+      const d = document.createElement("div"); d.innerHTML = t.body;
+      $$("p, li, dd, tr, pre, .key", d).forEach((e) => { const s = e.tagName === "TR" ? clean($$("th,td", e).map((c) => c.textContent).join(" · ")) : clean(e.textContent); if (s.length > 10) items.push({ t: t.id, text: s }); });
+      lessonFor(t.id).forEach((l) => items.push({ t: t.id, text: clean(l.q ? l.q + " " + l.a : l.say) }));
+    });
+    DATA.cards.forEach((c) => items.push({ t: c.t, text: clean(c.q) + " – " + clean(c.a) }));
+    DATA.mcq.forEach((q) => items.push({ t: q.t, text: clean(q.q) + " התשובה: " + clean(q.o[0]) + ". " + clean(q.e || "") }));
+    const df = {};
+    items.forEach((it) => { it.toks = new Set(tok(it.text)); it.toks.forEach((w) => (df[w] = (df[w] || 0) + 1)); });
+    CORPUS = { items, idf: (w) => Math.log(1 + items.length / (df[w] || 0.5)) };
+    return CORPUS;
+  }
+  function offlineAnswer(q, topic) {
+    const C = corpus(), qt = [...new Set(tok(q))];
+    if (!qt.length) return null;
+    const scored = C.items.map((it) => {
+      let s = 0;
+      qt.forEach((w) => { if (it.toks.has(w)) s += C.idf(w); else if (w.length > 3 && [...it.toks].some((x) => x.startsWith(w) || w.startsWith(x) && x.length > 3)) s += C.idf(w) * 0.5; });
+      if (it.t === topic) s *= 1.25;
+      return { it, s: s / Math.sqrt(4 + it.text.length / 60) };
+    }).sort((a, b) => b.s - a.s);
+    if (!scored[0] || scored[0].s < 0.9) return null;
+    const out = [scored[0].it.text];
+    if (scored[1] && scored[1].s > scored[0].s * 0.7 && scored[1].it.text !== out[0]) out.push(scored[1].it.text);
+    return out;
+  }
+
+  /* ---- the screen ---- */
+  SCREENS.teacher = (root, o) => {
+    let topic = o.topic && T[o.topic] ? o.topic : S.lastTopic && T[S.lastTopic] ? S.lastTopic : DATA.topics[0].id;
+    let lines = [], idx = 0, playing = false, run = 0, waiting = null, hist = [], busy = false;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let micBroken = false, rec = null;
+
+    root.innerHTML = topbar("המורה", "home") + `<div class="inner stack teacher">
+      <div class="tcard">
+        <div class="tav" aria-hidden="true">${LOGO(56)}<span class="bars"><i></i><i></i><i></i><i></i></span></div>
+        <div class="tinfo"><b id="t-title"></b><small id="t-status">מוכן להתחיל</small></div>
+        <div class="tctl">
+          <button class="iconbtn" id="t-prev" aria-label="משפט קודם">${ic("back")}</button>
+          <button class="tplay" id="t-play" aria-label="התחל שיעור">${ic("play")}</button>
+          <button class="iconbtn" id="t-next" aria-label="משפט הבא">${ic("fwd")}</button>
+        </div>
+        <div class="trow">
+          <div class="seg" role="group" aria-label="מהירות דיבור" id="t-rate">${[[0.85, "לאט"], [1, "רגיל"], [1.2, "מהר"]].map(([v, l]) => `<button data-v="${v}" aria-pressed="${V.rate === v}">${l}</button>`).join("")}</div>
+          <button class="toggle" id="t-mute" aria-pressed="${!V.muted}"><span class="box">${ic("check")}</span><span>קול</span></button>
+        </div>
+        <p class="tnote" id="t-note"></p>
+      </div>
+      ${(() => { const s = `<div class="seg" role="group" aria-label="נושא" id="t-seg">${DATA.topics.map((t) => `<button data-v="${t.id}" aria-pressed="${topic === t.id}">${esc(t.short)}</button>`).join("")}</div>`; return s; })()}
+      <div class="tlog" id="t-log" aria-live="polite"></div>
+      <form class="tbox" id="t-form" autocomplete="off">
+        <button type="button" class="iconbtn tmini" id="t-play2" aria-label="התחל שיעור">${ic("play")}</button>
+        <button type="button" class="iconbtn tmic" id="t-mic" aria-label="לשאול בקול" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
+        <input id="t-in" placeholder="שאל את המורה שאלה…" aria-label="שאלה למורה" enterkeyhint="send">
+        <button class="btn sm" id="t-send" type="submit">שאל</button>
+      </form>
+    </div>`;
+    wireBack(root);
+    const log = $("#t-log"), inp = $("#t-in"), playBtn = $("#t-play"), status = $("#t-status");
+
+    const setStatus = (s) => { status.textContent = s; };
+    const talking = (on) => root.querySelector(".tcard").classList.toggle("talk", on);
+    function syncUI() {
+      const p2 = $("#t-play2"); if (p2) { p2.innerHTML = playing ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3v16H7zM14 4h3v16h-3z"/></svg>` : ic("play"); p2.setAttribute("aria-label", playing ? "השהה" : "המשך שיעור"); }
+      playBtn.innerHTML = playing ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3v16H7zM14 4h3v16h-3z"/></svg>` : ic("play");
+      playBtn.setAttribute("aria-label", playing ? "השהה" : idx > 0 && idx < lines.length ? "המשך" : "התחל שיעור");
+      $("#t-title").textContent = T[topic].title;
+      $("#t-mic").hidden = !(cap.dict || (SR && !micBroken));
+      const ai = !!cap.sample, voiceOk = V.canSpeak(TLANG) || V.canSpeak("he");
+      $("#t-note").textContent = (ai ? "התשובות לשאלות מגיעות מ-Claude. " : "התשובות לשאלות מגיעות מתוך החומר של האפליקציה. ") +
+        (V.muted ? "הקול כבוי, הטקסט מופיע על המסך." : voiceOk ? "" : "לא נמצא קול בעברית במכשיר הזה, אז הטקסט מופיע על המסך.");
+    }
+    capChanged = syncUI;
+    cleanup.push(() => { run++; playing = false; V.stop(); capChanged = () => {}; dictTarget = null; try { rec && rec.abort(); } catch (e) {} });
+
+    function bubble(who, text, extra = "") {
+      const b = document.createElement("div");
+      b.className = "tb " + who;
+      const p = document.createElement("p"); p.textContent = text; b.appendChild(p);
+      if (extra) b.insertAdjacentHTML("beforeend", extra);
+      log.appendChild(b);
+      b.scrollIntoView({ block: "nearest", behavior: reduce() ? "auto" : "smooth" });
+      return b;
+    }
+    function showLine(i) {
+      const l = lines[i];
+      const b = bubble("t", l.show, l.code ? `<pre dir="ltr">${esc(l.code)}</pre>` : "");
+      b.dataset.i = i;
+      if (l.q) b.classList.add("ask");
+      return b;
+    }
+    function mark(i) { $$(".tb.t", log).forEach((b) => b.classList.toggle("now", +b.dataset.i === i)); }
+
+    function intro() {
+      log.innerHTML = "";
+      lines = lessonFor(topic); idx = 0; waiting = null;
+      bubble("t", `${S.name ? "שלום " + S.name + "! " : "שלום! "}אני המורה. בשיעור הזה אסביר לך בקול את "${T[topic].title}". אפשר לעצור אותי בכל רגע ולשאול שאלה בתיבה למטה. לוחצים על ▶ ומתחילים.`).classList.add("hint");
+      syncUI();
+    }
+
+    async function play() {
+      const my = ++run; playing = true; syncUI(); studied();
+      while (playing && my === run && idx < lines.length) {
+        const l = lines[idx];
+        if (!$(`.tb.t[data-i="${idx}"]`, log)) showLine(idx);
+        mark(idx); setStatus(`מסביר · ${idx + 1} מתוך ${lines.length}`); talking(true);
+        try { await V.speak(l.say, l.lang || TLANG); } catch (e) { talking(false); return; }
+        talking(false);
+        if (my !== run || !playing) return;
+        if (l.q) { playing = false; askStudent(idx); syncUI(); return; }
+        idx++;
+        if (V.muted) await sleep(Math.min(6000, 900 + l.show.length * 45)); else await sleep(350);
+      }
+      if (my === run && idx >= lines.length) finish();
+    }
+    function pause() { run++; playing = false; V.stop(); talking(false); setStatus("בהשהיה"); syncUI(); }
+
+    function askStudent(i) {
+      const l = lines[i];
+      waiting = i; setStatus("מחכה לתשובה שלך");
+      const box = document.createElement("div"); box.className = "tq";
+      box.innerHTML = `<input aria-label="התשובה שלך" placeholder="התשובה שלך…"><button class="btn sm" data-a="check">בדוק</button><button class="btn sm ghost" data-a="show">הצג תשובה</button>`;
+      log.appendChild(box); box.scrollIntoView({ block: "nearest" });
+      const qi = $("input", box);
+      const done = async (studentAns) => {
+        box.remove(); waiting = null;
+        if (studentAns) bubble("s", studentAns);
+        let fb = "";
+        if (studentAns && cap.sample) {
+          const tb = bubble("t", "חושב…");
+          try {
+            const r = await cap.sample(`אתה מורה נעים וסבלני לכיתה ט'. שאלת את התלמיד שאלה בשיעור.
+השאלה: ${clean(l.q)}
+התשובה הנכונה: ${clean(l.a)}
+התלמיד ענה: ${studentAns}
+תן משוב מדובר קצר בעברית (עד 3 משפטים, בלי רשימות ובלי סימני Markdown): אמור אם זה נכון, חלקית או לא נכון, ואז הסבר בקצרה את התשובה הנכונה.`, { modelTier: "quick", cache: false, onText: ({ text }) => { tb.firstChild.textContent = text; } });
+            fb = clean(r.text); tb.firstChild.textContent = fb;
+          } catch (e) { if (e && e.code === "not_granted") cap.sample = null; tb.remove(); }
+        }
+        if (!fb) {
+          const ok = studentAns && norm(studentAns) && norm(l.a).includes(norm(studentAns));
+          fb = (studentAns ? (ok ? "נכון מאוד! " : "בוא נבדוק. ") : "") + "התשובה: " + clean(l.a);
+          bubble("t", fb);
+        }
+        talking(true); setStatus("מסביר");
+        try { await V.speak(fb, l.lang || TLANG); } catch (e) {}
+        talking(false);
+        idx = i + 1; play();
+      };
+      const norm = (s) => clean(s).toLowerCase().replace(/[^a-z0-9א-ת]/g, "");
+      $('[data-a="check"]', box).onclick = () => { const v = qi.value.trim(); if (v) done(v); else qi.focus(); };
+      $('[data-a="show"]', box).onclick = () => done("");
+      qi.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $('[data-a="check"]', box).click(); } });
+      qi.focus({ preventScroll: true });
+    }
+
+    function finish() {
+      playing = false; talking(false); setStatus("סיימנו את הנושא"); syncUI();
+      const i = DATA.topics.findIndex((t) => t.id === topic), nx = DATA.topics[i + 1];
+      const b = bubble("t", "זהו, סיימנו את הנושא הזה. אפשר לשאול אותי שאלה, לתרגל, או לעבור לנושא הבא.",
+        `<div class="tend"><button class="btn sm" data-a="quiz">${ic("quiz")} חידון על הנושא</button>${nx ? `<button class="btn sm ghost" data-a="next">הנושא הבא: ${esc(nx.short)}</button>` : ""}<button class="btn sm ghost" data-a="again">${ic("flip")} שוב מההתחלה</button></div>`);
+      b.classList.add("hint");
+      $('[data-a="quiz"]', b).onclick = () => go("quiz", { topic, autostart: true });
+      if (nx) $('[data-a="next"]', b).onclick = () => switchTopic(nx.id);
+      $('[data-a="again"]', b).onclick = () => { intro(); play(); };
+      if (!S.learned[topic]) { S.learned[topic] = true; save(); }
+      V.speak("זהו, סיימנו את הנושא הזה. אפשר לשאול אותי שאלה, לתרגל, או לעבור לנושא הבא.", "he").catch(() => {});
+    }
+
+    function switchTopic(id) {
+      pause(); topic = id; S.lastTopic = id; save();
+      $$("#t-seg button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === id));
+      const on = $(`#t-seg [data-v="${id}"]`); on && on.scrollIntoView({ inline: "center", block: "nearest" });
+      intro(); setStatus("מוכן להתחיל");
+    }
+
+    async function ask(q) {
+      q = q.trim(); if (!q || busy) return;
+      busy = true; inp.value = "";
+      const wasPlaying = playing; if (playing) pause();
+      bubble("s", q);
+      const tb = bubble("t", "חושב…"); tb.classList.add("ans");
+      let ans = "";
+      if (cap.sample) {
+        const material = plain(T[topic].body).slice(0, 5000);
+        const said = lines.slice(0, Math.max(idx, 1)).map((l) => clean(l.say)).join(" ").slice(-1500);
+        const past = hist.slice(-6).map((h) => (h.r === "s" ? "תלמיד: " : "מורה: ") + h.t).join("\n");
+        const prompt = `אתה מורה נעים, סבלני וברור לתלמיד כיתה ט' שמתכונן למבחן "${CFG.title}" (${CFG.subjectLine}). התשובה שלך תוקרא בקול, אז:
+- ענה בעברית מדוברת ופשוטה, כמו מורה שמסביר בכיתה. 2 עד 6 משפטים קצרים.
+- בלי Markdown, בלי כוכביות, בלי רשימות ובלי אימוג'י.
+- אם צריך דוגמה, תן דוגמה קצרה אחת ותסביר אותה במילים.
+- התבסס על החומר שלמטה. אם השאלה מחוץ לחומר, ענה בקצרה וחזור לחומר של המבחן.
+${TLANG === "en" || CFG.short === "English" ? "- זה מבחן באנגלית: הסבר בעברית, ותן את הדוגמאות באנגלית.\n" : ""}
+הנושאים במבחן: ${DATA.topics.map((t) => t.title).join(" · ")}.
+הנושא שאנחנו לומדים עכשיו: ${T[topic].title}.
+החומר על הנושא:
+${material}
+מה שכבר הסברתי בשיעור: ${said}
+${past ? "השיחה עד עכשיו:\n" + past + "\n" : ""}
+השאלה של התלמיד: ${q}`;
+        try {
+          const r = await cap.sample(prompt, { modelTier: "default", cache: false, onText: ({ text }) => { tb.firstChild.textContent = text; tb.scrollIntoView({ block: "nearest" }); } });
+          ans = clean(r.text).replace(/[*#_`]/g, "");
+          tb.firstChild.textContent = ans;
+        } catch (e) { if (e && e.code === "not_granted") { cap.sample = null; syncUI(); } }
+      }
+      if (!ans) {
+        const found = offlineAnswer(q, topic);
+        ans = found ? "לפי החומר שלנו: " + found.join(" ") : "לא מצאתי את זה בחומר של המבחן. נסה לשאול במילים אחרות, או להשתמש במילה מהנושא, למשל: " + DATA.cards.filter((c) => c.t === topic).slice(0, 2).map((c) => clean(c.q)).join(", ") + ".";
+        tb.firstChild.textContent = ans;
+      }
+      hist.push({ r: "s", t: q }, { r: "t", t: ans });
+      busy = false;
+      talking(true); setStatus("עונה לשאלה");
+      try { await V.speak(ans, "he"); } catch (e) {}
+      talking(false);
+      setStatus(wasPlaying || (idx > 0 && idx < lines.length) ? "לחץ ▶ כדי להמשיך את השיעור" : "מוכן");
+    }
+
+    /* mic */
+    function micStart() {
+      const btn = $("#t-mic");
+      if (playing) pause(); else V.stop();
+      if (cap.dict) {
+        dictTarget = {
+          onPartial: (t) => { inp.placeholder = t || "מקשיב…"; },
+          onFinal: (t) => { inp.value = (inp.value + " " + t).trim(); },
+          onState: (st) => { btn.classList.toggle("rec", st === "listening"); if (st !== "listening") { inp.placeholder = "שאל את המורה שאלה…"; if (inp.value.trim()) ask(inp.value); } }
+        };
+        if (btn.classList.contains("rec")) { cap.dict.stop().catch(() => {}); return; }
+        cap.dict.start().catch((e) => { if (e && e.code === "not_granted") { cap.dict = null; syncUI(); } });
+        return;
+      }
+      if (!SR) return;
+      if (rec) { try { rec.stop(); } catch (e) {} return; }
+      try {
+        rec = new SR(); rec.lang = "he-IL"; rec.interimResults = true;
+        rec.onresult = (e) => { inp.value = Array.from(e.results).map((r) => r[0].transcript).join(""); };
+        rec.onerror = (e) => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { micBroken = true; toast("המיקרופון לא זמין כאן. אפשר להקליד את השאלה."); syncUI(); } };
+        rec.onend = () => { btn.classList.remove("rec"); rec = null; if (inp.value.trim()) ask(inp.value); };
+        rec.start(); btn.classList.add("rec"); inp.placeholder = "מקשיב…";
+      } catch (e) { micBroken = true; syncUI(); }
+    }
+
+    playBtn.onclick = () => { if (waiting !== null) return; if (playing) pause(); else { if (idx >= lines.length) intro(); play(); } };
+    $("#t-play2").onclick = () => playBtn.click();
+    $("#t-next").onclick = () => { if (waiting !== null) return; const was = playing; pause(); idx = Math.min(idx + 1, lines.length - 1); if (was) play(); else { if (!$(`.tb.t[data-i="${idx}"]`, log)) showLine(idx); mark(idx); } };
+    $("#t-prev").onclick = () => { if (waiting !== null) return; const was = playing; pause(); idx = Math.max(idx - 1, 0); mark(idx); if (was) play(); };
+    wireSeg($("#t-rate"), (v) => { V.rate = +v; S.trate = V.rate; save(); try { cap.tts && cap.tts.setRate && cap.tts.setRate(V.rate); } catch (e) {} });
+    $("#t-mute").onclick = (e) => { V.muted = !V.muted; S.tmute = V.muted; save(); e.currentTarget.setAttribute("aria-pressed", !V.muted); if (V.muted) V.stop(); syncUI(); };
+    wireSeg($("#t-seg"), (v) => switchTopic(v));
+    $("#t-form").onsubmit = (e) => { e.preventDefault(); ask(inp.value); };
+    $("#t-mic").onclick = micStart;
+    intro();
+  };
+
+
+  /* ================= boot ================= */
+  if (window.__PWA && "serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {} }
+  const h = location.hash.slice(1);
+  go(h || "home");
+  if (!S.onboarded) onboard();
+})();
+
+</script>
+</body>
+</html>
